@@ -313,6 +313,18 @@
       "v": "1.5.1",
       "zh": "查重页新增第三个标签「相似图片」，与内容重复、同名分开",
       "en": "New third tab in the duplicates page for similar images"
+    },
+    {
+      "id": "v152-leftovers",
+      "v": "1.5.2",
+      "zh": "卸载残留深度清理：按 App 归组列出容器、偏好、缓存、日志、启动项等整片残留，可整组移进废纸篓",
+      "en": "Deep leftover cleanup grouped by app across containers, prefs, caches, logs and launch agents"
+    },
+    {
+      "id": "v152-leftovers-fast",
+      "v": "1.5.2",
+      "zh": "残留扫描改成一次 du 批量测体积 + 只读 Info.plist 建索引，十几秒出结果",
+      "en": "Leftover scan now batches sizes with one du and indexes apps from Info.plist, finishing in seconds"
     }
   ]
 }

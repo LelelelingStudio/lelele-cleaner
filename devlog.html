@@ -140,6 +140,19 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.5.2", minor:"1.5", date:"2026-12-01", size:"7.5 MB",
+  zh:`<h3>卸载残留，按 App 归组</h3>
+  <p>工具页多了「卸载残留」。它不再一条条列路径，而是先认出这堆东西属于哪个 App：容器、偏好、缓存、日志、保存的窗口状态、WebKit 数据、启动项，全部并成一组，一共占多少一眼就能看到。</p>
+  <p>判断「主人还在不在」只看两件事：已装 App 的 bundle id、以及 App 名字。对不上的才列出来；勾上整组再一次性移进废纸篓，随时能还原。默认一条都不勾。</p>
+  <h3>快了十倍</h3>
+  <p>体积用一次 <code>du</code> 批量拿，已装应用只读 Info.plist 不量大小，十几秒就能出结果。</p>`,
+  en:`<h3>Leftovers, grouped by app</h3>
+  <p>A new Leftovers tab collects containers, preferences, caches, logs, saved state, WebKit data and launch agents, then merges everything that belongs to the same app into one group with a total size.</p>
+  <p>An app counts as still installed only if its bundle id or name matches something in Applications. Nothing is pre-checked; move a whole group to Trash when you are sure.</p>
+  <h3>Ten times faster</h3>
+  <p>Sizes come from a single batched du, and installed apps are indexed from Info.plist without measuring them.</p>`
+},
+{
   v:"1.5.1", minor:"1.5", date:"2026-12-01", size:"7.4 MB",
   zh:`<h3>相似图片</h3>
   <p>查重页多了第三个标签。它不是比文件名、也不是比字节，而是把每张图缩成 9×8 灰度算一个 64 位指纹，再按指纹距离分组——所以同一张照片被裁过、压过、改过大小，照样认得出是一组。</p>
