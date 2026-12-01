@@ -140,6 +140,33 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.5.0", minor:"1.5", date:"2026-12-01", size:"7.4 MB",
+  zh:`<h3>一个包，所有 Mac 都能装</h3>
+  <p>1.5.0 起最低支持 macOS 12，Apple 芯片和 Intel 打成一个 Universal 包（约 7.4 MB）。老机器不用再找 Intel 版，新机器也不用担心跑 Rosetta。</p>
+  <h3>悬浮球能一口气清完</h3>
+  <p>点一下桌面上的球，弹出「一键快清」：先把缓存、开发缓存、很久没动的大文件算一遍，告诉你大概能回收多少，再一键全移进废纸篓，随时能还原。双击球还是回主窗口，Option+点击直接进清理页。</p>
+  <h3>它还知道你的盘什么时候写满</h3>
+  <p>概览页顶部多了一条空间曲线：每 6 小时记一次，按最近两周的速度推算「约几天后写满」。一天涨不到 50 MB 就不瞎预测。</p>
+  <h3>开发缓存单独一页</h3>
+  <p>Xcode DerivedData、iOS 调试符号、模拟器缓存、Homebrew / npm / yarn / pnpm / pip / SwiftPM / CocoaPods / Playwright，还有 30 天没动过的 node_modules。每一行都写清楚删了会怎样，只有纯缓存默认勾选，别的要你自己点。</p>
+  <h3>修掉两个数字上的问题</h3>
+  <p>以前的「可清理」把系统生成的代码签名临时副本也算了进去，动辄几十 GB，看着吓人、其实不该由清理工具去动；现在这类不算了，需要确认的缓存（浏览器内核、Playwright 这类）也不再计进总数，只留在清理页里带标记。快清面板的「详情」也修好了，点了真的会跳到清理页。</p>
+  <h3>设置不会丢</h3>
+  <p>bundle id 换成了 com.leleleling.cleaner，第一次启动会把旧域里的设置一次搬过来；启动台里不会再出现两个一样的图标。</p>`,
+  en:`<h3>One build for every Mac</h3>
+  <p>1.5.0 supports macOS 12 and later, with a single universal build for Apple silicon and Intel (about 7.4 MB).</p>
+  <h3>The floating ball clears in one go</h3>
+  <p>Click the ball for a quick clean: it estimates caches, developer caches and stale large files, then moves them all to Trash at once, restorable any time.</p>
+  <h3>It knows when your disk fills up</h3>
+  <p>A space curve on the overview records every six hours and estimates days-until-full from the last two weeks.</p>
+  <h3>A page for developer caches</h3>
+  <p>DerivedData, device support, simulator caches, Homebrew / npm / yarn / pnpm / pip / SwiftPM / CocoaPods / Playwright and stale node_modules, each row saying what happens if you delete it.</p>
+  <h3>Two numbers fixed</h3>
+  <p>The old reclaimable figure counted macOS code-signing clones and caution-only caches. Those are no longer counted. The quick panel's Details button now really opens the Clean page.</p>
+  <h3>Your settings survive</h3>
+  <p>The bundle id is now com.leleleling.cleaner, and settings migrate automatically on first launch.</p>`
+},
+{
   v:"1.4.4", minor:"1.4", date:"2026-12-01", size:"5.6 MB",
   zh:`<h3>更新器改成「读清单」</h3>
   <p>以前更新只能死认 GitHub Release 里的那一个附件。现在会先读网站上的 <code>update.json</code>：里面写着这一版有哪几个安装包、各自的架构、大小和最低系统要求。以后要发三个包（Apple 芯片 / Intel / Universal），不用改 App 一行代码。</p>

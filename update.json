@@ -1,14 +1,15 @@
 {
- "latest": "1.4.4",
- "minOS": "14.0",
- "note": "arch: universal / arm64 / x86_64；相对 url 按站点根解析；同架构优先，其次 universal",
- "builds": [
-  {
-   "arch": "arm64",
-   "name": "LeleleCleaner-1.4.4.dmg",
-   "url": "downloads/LeleleCleaner-1.4.4.dmg",
-   "size": 5904150,
-   "minOS": "14.0"
-  }
- ]
+  "latest": "1.5.0",
+  "minOS": "12.0",
+  "builds": [
+    {
+      "arch": "universal",
+      "name": "LeleleCleaner-1.5.0.dmg",
+      "url": "downloads/LeleleCleaner-1.5.0.dmg",
+      "size": 7708418,
+      "minOS": "12.0",
+      "title": "通用（Apple 芯片 + Intel）"
+    }
+  ],
+  "recommend": "universal"
 }

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>问小了 · 了了了清理</title>
+<meta name="description" content="了了了清理内置的 AI 助手「小了」。问磁盘空间、问该删什么、问怎么清干净。" />
+<link rel="icon" href="assets/icon-256.png" />
+<style>
+  :root{
+    --accent:#1f6b58;
+    --accent-2:#2b8a72;
+    --ink:#12211d;
+    --muted:#5d6f69;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;height:100%}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(43,138,114,.16), transparent 60%),
+      radial-gradient(700px 400px at 100% 0%, rgba(31,107,88,.10), transparent 55%),
+      linear-gradient(180deg,#f7fbf9 0%, #eef6f2 100%);
+    min-height:100vh;
+  }
+  .wrap{
+    max-width:640px;margin:0 auto;padding:72px 24px 140px;
+  }
+  h1{font-size:26px;letter-spacing:-.4px;margin:0 0 10px}
+  p{color:var(--muted);line-height:1.75;font-size:14px;margin:0 0 12px}
+  .tip{
+    margin-top:22px;padding:14px 16px;border:1px solid rgba(18,33,29,.08);
+    border-radius:14px;background:rgba(255,255,255,.72);font-size:13px;color:var(--muted);
+  }
+  .tip b{color:var(--ink)}
+  .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent-2);margin-right:6px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>问小了</h1>
+    <p>小了是了了了岭工作室的助手。在这一页，她会拿着你这台 Mac 的实时磁盘数据回答——现在还剩多少、什么最占地方、哪些能安全清掉。</p>
+    <p>右下角就是她，直接说话就行。问「还够用吗」「Caches 能删吗」「Xcode 的 DerivedData 会不会影响项目」都可以。</p>
+    <div class="tip">
+      <span class="dot"></span><b>只在这个窗口里工作</b><br />
+      这里不会上传你的文件路径，也不会替你删任何东西。真正动手清理还是在应用里点。
+    </div>
+  </div>
+
+  <!-- 小了 SDK：preset=cleaner 使用 presets/cleaner.json 的产品提示词 -->
+  <script src="https://xiaole.leleleling.site/sdk/xiaole.js" data-preset="cleaner" data-anchor="right"></script>
+</body>
+</html>
