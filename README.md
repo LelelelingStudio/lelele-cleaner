@@ -3,7 +3,7 @@
 好看、透明、可还原的 macOS 清理工具，来自 **了了了岭工作室 (Leleleling Studio)**。
 
 > 下载页：https://cleaner.leleleling.site/
-> 直接下载：`downloads/LeleleCleaner-1.1.dmg`（约 5.1 MB，macOS 14+）
+> 直接下载：`downloads/LeleleCleaner-1.2.dmg`（约 5.1 MB，macOS 14+）
 
 ![icon](assets/icon-256.png)
 
@@ -26,7 +26,7 @@
 2. 若提示「应用已损坏 / 不完整，移到废纸篓」，那不是文件坏了，是 Gatekeeper 隔离标记：
    系统设置 → 隐私与安全性 → 在「安全性」里点「仍要打开」；或直接执行
    ```bash
-   xattr -dr com.apple.quarantine "/Applications/了了了清理工具.app"
+   xattr -dr com.apple.quarantine "/Applications/LeleleCleaner.app"
    ```
 
 ## 从源码构建
