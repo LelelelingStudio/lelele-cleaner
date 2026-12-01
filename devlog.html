@@ -140,6 +140,29 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.4.2", minor:"1.4", date:"2026-12-01", size:"5.5 MB",
+  zh:`<h3>地图切层级、钻文件夹不再重扫</h3>
+  <p>体积表建好的「目录 → 子项」索引现在会缓存起来，同一份数据只建一次。3 层切 2 层、进子目录、退回上一级都是纯内存切片，毫秒级出图，不会再转圈。</p>
+  <h3>「上层几十 M、点进去 0 B」兜底</h3>
+  <p>如果切片后这个目录体积是 0、但目录里其实有东西，就会自动只补扫这一层，把真实体积补上，不再显示 0 B。</p>
+  <h3>扫描更快</h3>
+  <p>顶层目录的子目录改成并行遍历。实测整盘（约 53 GB / 94 万文件）：<b>15 秒</b>，而 <code>du -sk ~</code> 要 37 秒、<code>find</code> 遍历要 32 秒——已经是这台机器上最快的方式之一。</p>
+  <h3>权限一次弹完</h3>
+  <ul><li>权限页新增「一键申请全部」：文件夹、照片、通知、管理员密码按顺序弹，不用逐个点。</li>
+  <li>从系统设置授权完切回应用，状态会自动刷新，不用再手动点「重新检查」。</li>
+  <li>「完全磁盘访问」仍只能去系统设置开——这是苹果的限制，不是我们偷懒。</li></ul>`,
+  en:`<h3>Changing depth or drilling in no longer rescans</h3>
+  <p>The scanned size table now keeps its directory → children index cached, built once per table. Switching 3 levels to 2, drilling into a folder or going back up is a pure in-memory slice — instant, no spinner.</p>
+  <h3>Guarding the "0 B inside a 40 MB folder" case</h3>
+  <p>If a slice comes back as 0 B while the folder actually has contents, that single level is re-measured automatically so the real size shows up.</p>
+  <h3>Faster scanning</h3>
+  <p>Subfolders of each top-level directory are now walked in parallel. On this machine, the whole home folder (~53 GB, 940k files) takes <b>15 s</b>, versus 37 s for <code>du -sk ~</code> and 32 s for a <code>find</code> walk.</p>
+  <h3>Permissions in one pass</h3>
+  <ul><li>New “Request all” button: folders, photos, notifications and the admin password are asked in order.</li>
+  <li>Coming back from System Settings refreshes the state automatically.</li>
+  <li>Full Disk Access still has to be switched on in System Settings — that is an Apple restriction.</li></ul>`
+},
+{
   v:"1.4.1", minor:"1.4", date:"2026-12-01", size:"5.5 MB",
   zh:`<h3>桌面悬浮球</h3>
   <ul><li>屏幕上一个小圆球，环显示已用比例，中间直接写还剩多少 GB。</li>
