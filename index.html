@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>了了了清理工具 · Lelele Cleaner</title>
+<meta name="description" content="好看、透明、可还原的 macOS 清理工具。存储地图、查重、命令行 lclean，完全本地运行。" />
+<link rel="icon" href="assets/icon-256.png" />
+<style>
+  :root{
+    --accent:#1f6b58;
+    --accent-2:#2b8a72;
+    --ink:#12211d;
+    --muted:#5d6f69;
+    --bg:#f2f8f5;
+    --card:rgba(255,255,255,.72);
+    --line:rgba(18,33,29,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 12% -10%, rgba(43,138,114,.18), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgba(31,107,88,.12), transparent 55%),
+      linear-gradient(180deg,#f7fbf9 0%, #eef6f2 100%);
+    min-height:100vh;
+  }
+  a{color:var(--accent);text-decoration:none}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+
+  nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.2px}
+  .brand img{width:28px;height:28px;border-radius:8px;box-shadow:0 4px 14px rgba(31,107,88,.18)}
+  .navlinks{display:flex;gap:18px;align-items:center;font-size:14px;color:var(--muted)}
+  .navlinks a:hover{color:var(--accent)}
+  .lang{border:1px solid var(--line);background:rgba(255,255,255,.7);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
+
+  header.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding:46px 0 26px}
+  .kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--accent);
+    background:rgba(43,138,114,.10);border:1px solid rgba(43,138,114,.16);
+    padding:6px 11px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:46px;line-height:1.12;margin:0 0 10px;letter-spacing:-.5px}
+  h1 .en{display:block;font-size:16px;font-weight:500;color:var(--muted);letter-spacing:.6px;margin-top:10px}
+  .lede{font-size:16px;line-height:1.75;color:var(--muted);margin:0 0 26px;max-width:520px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:9px;border-radius:12px;padding:13px 20px;font-weight:600;font-size:15px;
+    background:linear-gradient(180deg,var(--accent-2),var(--accent));color:#fff;
+    box-shadow:0 10px 26px rgba(31,107,88,.24);transition:.18s transform,.18s box-shadow}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px rgba(31,107,88,.28)}
+  .btn.ghost{background:rgba(255,255,255,.75);color:var(--accent);box-shadow:none;border:1px solid var(--line)}
+  .meta{font-size:12.5px;color:var(--muted);margin-top:14px}
+
+  .shots{position:relative}
+  .card-shot{background:var(--card);backdrop-filter:blur(18px);border:1px solid var(--line);
+    border-radius:20px;padding:14px;box-shadow:0 24px 60px rgba(18,33,29,.10)}
+  .card-shot .bar{display:flex;gap:6px;margin-bottom:10px}
+  .dot{width:9px;height:9px;border-radius:50%;background:#d9e6e0}
+  .map{display:grid;grid-template-columns:1.2fr .8fr;grid-template-rows:1fr 1fr;gap:8px;height:250px}
+  .map div{border-radius:10px;background:linear-gradient(160deg,rgba(43,138,114,.85),rgba(31,107,88,.75));opacity:.92}
+  .map div:nth-child(2){background:linear-gradient(160deg,#7cc3ad,#4f9d86)}
+  .map div:nth-child(3){background:linear-gradient(160deg,#a8d8c8,#78b7a3)}
+  .map div:nth-child(4){background:linear-gradient(160deg,#cfe8df,#a4cfc0)}
+  .map div:nth-child(5){background:linear-gradient(160deg,#e3f1eb,#c5e0d6)}
+
+  section{padding:56px 0}
+  h2{font-size:26px;margin:0 0 8px;letter-spacing:-.2px}
+  .sub{color:var(--muted);font-size:14.5px;margin:0 0 28px}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:var(--card);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:16px;padding:20px;
+    transition:.18s transform,.18s box-shadow}
+  .card:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(18,33,29,.08)}
+  .card h3{font-size:15.5px;margin:0 0 6px}
+  .card p{font-size:13.5px;line-height:1.65;color:var(--muted);margin:0}
+  .ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;margin-bottom:12px;
+    background:rgba(43,138,114,.12);color:var(--accent);font-size:16px}
+
+  .install{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;backdrop-filter:blur(14px)}
+  ol{margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.9}
+  ol b{color:var(--ink)}
+  pre{background:#0f1a17;color:#d6efe6;border-radius:12px;padding:14px 16px;overflow:auto;
+    font-size:12.5px;line-height:1.6;font-family:"SF Mono",ui-monospace,Menlo,monospace}
+  .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media (max-width:880px){
+    header.hero{grid-template-columns:1fr}
+    .grid{grid-template-columns:1fr 1fr}
+    h1{font-size:36px}
+  }
+  @media (max-width:560px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav>
+    <div class="brand"><img src="assets/icon-256.png" alt=""> 了了了岭工作室</div>
+    <div class="navlinks">
+      <a href="#features" data-i18n="navFeatures">功能</a>
+      <a href="#install" data-i18n="navInstall">安装</a>
+      <a href="#cli" data-i18n="navCli">命令行</a>
+      <a href="https://github.com/LelelelingStudio/lelele-cleaner" target="_blank" rel="noopener">GitHub</a>
+      <button class="lang" id="langBtn">EN</button>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <span class="kicker" data-i18n="kicker">◆ 了了了系列 · 纯本地运行</span>
+      <h1>
+        <span data-i18n="title">了了了清理工具</span>
+        <span class="en">Lelele Cleaner</span>
+      </h1>
+      <p class="lede" data-i18n="lede">好看、透明、可还原的 macOS 清理工具。用矩形看懂磁盘、用内容哈希找出重复文件，清理一律先进废纸篓。</p>
+      <div class="cta">
+        <a class="btn" href="downloads/LeleleCleaner-1.0.dmg" id="dl">
+          <span>⬇</span><span data-i18n="download">下载 DMG</span>
+        </a>
+        <a class="btn ghost" href="https://github.com/LelelelingStudio/lelele-cleaner" target="_blank" rel="noopener" data-i18n="viewSource">查看源码</a>
+      </div>
+      <div class="meta" data-i18n="meta">版本 1.0 · 3.6 MB · 支持 macOS 14 及以上（Apple Silicon / Intel）</div>
+    </div>
+    <div class="shots">
+      <div class="card-shot">
+        <div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="map"><div></div><div></div><div></div><div></div><div></div></div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features">
+    <h2 data-i18n="featTitle">不只是“一键清理”</h2>
+    <p class="sub" data-i18n="featSub">所有数字都在本机算出，没有账号、没有上传、没有遥测。</p>
+    <div class="grid">
+      <div class="card"><div class="ico">▦</div><h3 data-i18n="f1t">存储地图</h3><p data-i18n="f1d">整个磁盘画成矩形，面积即占用；点方块钻进去，层级 1–8 可调，右键才跳访达。</p></div>
+      <div class="card"><div class="ico">≋</div><h3 data-i18n="f2t">内容查重</h3><p data-i18n="f2d">大小相差 0.5 KB 内也比对头尾 64 KB，名字不同也能抓住；同名项目只在体积一致时提示。</p></div>
+      <div class="card"><div class="ico">◔</div><h3 data-i18n="f3t">进程与内存</h3><p data-i18n="f3d">扫描可随时取消，本应用占用与内存 Top 12 一目了然，扫描时不会被系统挂起。</p></div>
+      <div class="card"><div class="ico">⌘</div><h3 data-i18n="f4t">命令行 lclean</h3><p data-i18n="f4d">随 App 自带：scan / tree / dupes / big / types / clean --dry-run，与界面共用同一套引擎。</p></div>
+      <div class="card"><div class="ico">◫</div><h3 data-i18n="f5t">可还原清理</h3><p data-i18n="f5d">所有清理先移入「废纸篓/豆包清理的东西」，随时能找回；风险分三级，默认只勾安全项。</p></div>
+      <div class="card"><div class="ico">文</div><h3 data-i18n="f6t">中英双语</h3><p data-i18n="f6d">默认跟随系统语言，非中文回退英文；关于页可手动切换，引导文案同步。</p></div>
+    </div>
+  </section>
+
+  <section id="install">
+    <h2 data-i18n="installTitle">安装</h2>
+    <p class="sub" data-i18n="installSub">拖进「应用程序」即可。首次打开若被 Gatekeeper 拦下，用下面任一方法。</p>
+    <div class="install">
+      <ol>
+        <li data-i18n="s1">下载并打开 DMG，把左边的 App 拖到右边的「应用程序」。</li>
+        <li><b data-i18n="s2a">方法一：</b><span data-i18n="s2b">在「应用程序」里右键点 App → 打开 → 再点「打开」。</span></li>
+        <li><b data-i18n="s3a">方法二：</b><span data-i18n="s3b">在终端里执行（一次即可）：</span></li>
+      </ol>
+      <pre>xattr -dr com.apple.quarantine "/Applications/了了了清理工具.app"</pre>
+      <div class="note" data-i18n="note">应用为本地 ad-hoc 签名，不含任何联网组件。若仍被拦，请在「系统设置 → 隐私与安全性」里选择「仍要打开」。</div>
+    </div>
+  </section>
+
+  <section id="cli">
+    <h2 data-i18n="cliTitle">终端里也能用</h2>
+    <p class="sub" data-i18n="cliSub">App 内置 lclean，在「命令行」页点一下就能装进 ~/bin。</p>
+    <pre>lclean overview              # 磁盘与空间去向
+lclean tree ~/Downloads -d 3 # 树状 + 条形图看占用
+lclean dupes                 # 内容重复（不看名字）
+lclean big --min 100         # 最大的文件
+lclean clean --safe --dry-run</pre>
+  </section>
+
+  <footer>
+    <div>© 2026 了了了岭工作室 · Leleleling Studio · AGPL-3.0</div>
+    <div><a href="https://github.com/LelelelingStudio/lelele-cleaner/blob/main/NOTICE" target="_blank" rel="noopener">NOTICE</a> · <a href="https://github.com/LelelelingStudio/lelele-cleaner/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a></div>
+  </footer>
+</div>
+
+<script>
+const I18N = {
+  zh: {}, // 默认中文，直接用 HTML 内文字
+  en: {
+    navFeatures: "Features", navInstall: "Install", navCli: "CLI",
+    kicker: "◆ Lelele series · fully offline",
+    title: "Lelele Cleaner",
+    lede: "A tidy, transparent, reversible macOS cleaner. See your disk as rectangles, find duplicates by content hash, and send everything to the Trash first.",
+    download: "Download DMG",
+    viewSource: "View source",
+    meta: "Version 1.0 · 3.6 MB · macOS 14+ (Apple Silicon / Intel)",
+    featTitle: "More than a one-click cleaner",
+    featSub: "Every number is computed on your Mac — no account, no upload, no telemetry.",
+    f1t: "Storage map", f1d: "Your whole disk as nested rectangles — area equals size. Click to drill in, depth 1–8; right-click for Finder.",
+    f2t: "Duplicate finder", f2d: "Compares head and tail 64 KB even within 0.5 KB; catches renamed copies. Name matches only appear when sizes agree.",
+    f3t: "Processes & memory", f3d: "Cancel any scan, and watch this app plus the top 12 memory users in real time.",
+    f4t: "lclean CLI", f4d: "Bundled with the app: scan / tree / dupes / big / types / clean --dry-run, same engine as the UI.",
+    f5t: "Reversible cleanup", f5d: "Everything goes to Trash/豆包清理的东西 first. Three risk levels, only safe items pre-selected.",
+    f6t: "Bilingual", f6d: "Follows your system language, falls back to English; switchable in About, onboarding included.",
+    installTitle: "Install", installSub: "Drag it into Applications. If Gatekeeper blocks the first launch, use either method below.",
+    s1: "Open the DMG and drag the app into the Applications folder.",
+    s2a: "Method 1: ", s2b: "Right-click the app in Applications → Open → Open again.",
+    s3a: "Method 2: ", s3b: "Run this once in Terminal:",
+    note: "The app is ad-hoc signed and contains no networking code. If it is still blocked, choose “Open Anyway” in System Settings → Privacy & Security.",
+    cliTitle: "Also in your terminal", cliSub: "lclean ships inside the app — install it to ~/bin from the Terminal page.",
+  }
+};
+
+let lang = (navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+const btn = document.getElementById("langBtn");
+
+function apply(l) {
+  lang = l;
+  document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+  btn.textContent = l === "zh" ? "EN" : "中文";
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const key = el.dataset.i18n;
+    if (l === "zh") {
+      if (!el.dataset.zh) el.dataset.zh = el.innerHTML;
+      el.innerHTML = el.dataset.zh;
+    } else if (I18N.en[key]) {
+      if (!el.dataset.zh) el.dataset.zh = el.innerHTML;
+      el.innerHTML = I18N.en[key];
+    }
+  });
+}
+btn.addEventListener("click", () => apply(lang === "zh" ? "en" : "zh"));
+apply(lang);
+</script>
+</body>
+</html>

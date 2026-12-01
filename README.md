@@ -1,0 +1,47 @@
+# 了了了清理工具 · Lelele Cleaner
+
+好看、透明、可还原的 macOS 清理工具，来自 **了了了岭工作室 (Leleleling Studio)**。
+
+> 下载页：https://lelelelingstudio.github.io/lelele-cleaner/
+> 直接下载：`downloads/LeleleCleaner-1.0.dmg`（约 3.6 MB，macOS 14+）
+
+![icon](assets/icon-256.png)
+
+## 功能
+
+- **存储地图**：整个磁盘用嵌套矩形表示，面积 = 占用；点方块钻进去，层级 1–8 可调，右键在访达中显示。
+- **内容查重**：大小相同或相差 ≤0.5 KB 的文件，比对头尾 64 KB（不看文件名）；同名项目仅在体积一致时列出。
+- **可清理项扫描**：用户缓存、应用残留、大文件，按「安全 / 注意 / 谨慎」分级，默认只勾安全项。
+- **进程与内存**：本应用占用 + 内存 Top 12，扫描随时可取消。
+- **命令行 `lclean`**：`overview / scan / tree / dupes / names / big / types / clean / procs`，与界面共用同一套引擎。
+- **中英双语**：默认跟随系统，非中文回退英文；支持手动切换。
+- **完全本地**：无账号、无上传、无遥测；清理先移入 `废纸篓/豆包清理的东西/`。
+
+## 安装
+
+1. 下载 DMG，把 App 拖进「应用程序」。
+2. 首次打开被 Gatekeeper 拦下时：右键 → 打开；或执行
+   ```bash
+   xattr -dr com.apple.quarantine "/Applications/了了了清理工具.app"
+   ```
+
+## 从源码构建
+
+需要 macOS 14+ 与 Xcode 命令行工具（Swift 6+）。
+
+```bash
+./build.sh              # 编译 App + 内置 CLI
+./Tools/build_dmg.sh    # 生成带自定义窗口的 DMG
+```
+
+## 许可与署名
+
+本项目采用 **AGPL-3.0**，并附加必须保留出品署名的要求：
+
+- 任何分发、修改、或作为网络服务提供，都必须保留 `NOTICE` 与 `LICENSE`，以及界面上的「了了了岭工作室 / Leleleling Studio」署名；
+- 不得闭源分发本软件或其衍生作品；
+- 修改版需注明「基于 了了了岭工作室 的 了了了清理工具 修改」。
+
+详见 [NOTICE](NOTICE) 与 [LICENSE](LICENSE)。
+
+© 2026 了了了岭工作室 · Leleleling Studio
