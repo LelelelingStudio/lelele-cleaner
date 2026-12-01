@@ -301,6 +301,18 @@
       "v": "1.5.0",
       "zh": "快清面板的「详情」现在会跳到清理页并把窗口带到前面",
       "en": "The quick panel's Details button now opens the Clean page in front"
+    },
+    {
+      "id": "v151-similar",
+      "v": "1.5.1",
+      "zh": "相似图片：按画面相似度分组，裁切、压缩过的同一张也能认出来，可一键把多余的移进废纸篓",
+      "en": "Similar images grouped by visual similarity, with a one-tap move of extras to Trash"
+    },
+    {
+      "id": "v151-similar-tab",
+      "v": "1.5.1",
+      "zh": "查重页新增第三个标签「相似图片」，与内容重复、同名分开",
+      "en": "New third tab in the duplicates page for similar images"
     }
   ]
 }

@@ -140,6 +140,15 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.5.1", minor:"1.5", date:"2026-12-01", size:"7.4 MB",
+  zh:`<h3>相似图片</h3>
+  <p>查重页多了第三个标签。它不是比文件名、也不是比字节，而是把每张图缩成 9×8 灰度算一个 64 位指纹，再按指纹距离分组——所以同一张照片被裁过、压过、改过大小，照样认得出是一组。</p>
+  <p>扫描范围是图片、桌面、下载、文稿、影片这几个常用目录，图片内容全在本机比对，不上传。每组按钮是「保留第一张」，其余的移进废纸篓的 deleted by LeleleCleaner/Similar，能还原。</p>`,
+  en:`<h3>Similar images</h3>
+  <p>A third tab in the duplicates page. It does not compare names or bytes: each image is reduced to a 64-bit perceptual fingerprint and grouped by fingerprint distance, so crops and re-compressed copies still line up.</p>
+  <p>Scans Pictures, Desktop, Downloads, Documents and Movies, entirely on device. The button keeps the first image and moves the rest to Trash/deleted by LeleleCleaner/Similar.</p>`
+},
+{
   v:"1.5.0", minor:"1.5", date:"2026-12-01", size:"7.4 MB",
   zh:`<h3>一个包，所有 Mac 都能装</h3>
   <p>1.5.0 起最低支持 macOS 12，Apple 芯片和 Intel 打成一个 Universal 包（约 7.4 MB）。老机器不用再找 Intel 版，新机器也不用担心跑 Rosetta。</p>
