@@ -4,24 +4,16 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>开发日志 · Lelele Cleaner</title>
-<meta name="description" content="Lelele Cleaner 开发日志：每个版本的更新详情，旧版本可直接下载。" />
+<meta name="description" content="Lelele Cleaner 开发日志：每个版本的更新详情，可下载当前托管的版本。" />
 <link rel="icon" href="assets/icon-256.png" />
 <style>
-  :root{
-    --accent:#1f6b58; --accent-2:#2b8a72; --ink:#12211d; --muted:#5d6f69;
-    --card:rgba(255,255,255,.78); --line:rgba(18,33,29,.08);
-  }
+  :root{--accent:#1f6b58;--accent-2:#2b8a72;--ink:#12211d;--muted:#5d6f69;--card:rgba(255,255,255,.78);--line:rgba(18,33,29,.08)}
   *{box-sizing:border-box}
   html,body{margin:0;padding:0}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",Arial,sans-serif;
-    color:var(--ink);
-    background:
-      radial-gradient(1200px 600px at 12% -10%, rgba(43,138,114,.18), transparent 60%),
-      radial-gradient(900px 500px at 100% 0%, rgba(31,107,88,.12), transparent 55%),
-      linear-gradient(180deg,#f7fbf9 0%, #eef6f2 100%);
-    min-height:100vh;
-  }
+  body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro SC","PingFang SC","Helvetica Neue",Arial,sans-serif;color:var(--ink);
+    background:radial-gradient(1200px 600px at 12% -10%,rgba(43,138,114,.18),transparent 60%),
+      radial-gradient(900px 500px at 100% 0%,rgba(31,107,88,.12),transparent 55%),
+      linear-gradient(180deg,#f7fbf9 0%,#eef6f2 100%);min-height:100vh}
   a{color:var(--accent);text-decoration:none}
   .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
   nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
@@ -29,25 +21,21 @@
   .brand img{width:28px;height:28px;border-radius:8px;box-shadow:0 4px 14px rgba(31,107,88,.18)}
   .navlinks{display:flex;gap:18px;align-items:center;font-size:14px;color:var(--muted)}
   .navlinks a:hover{color:var(--accent)}
-
+  .lang{border:1px solid var(--line);background:rgba(255,255,255,.7);border-radius:999px;padding:6px 12px;font-size:13px;cursor:pointer;color:var(--ink)}
   header.page{padding:34px 0 18px}
   header.page h1{font-size:34px;margin:0 0 8px;letter-spacing:-.3px}
   header.page .en{font-size:13px;color:var(--muted);letter-spacing:.8px}
-  header.page p{color:var(--muted);font-size:14.5px;line-height:1.8;max-width:620px;margin:12px 0 0}
-
+  header.page p{color:var(--muted);font-size:14.5px;line-height:1.8;max-width:660px;margin:12px 0 0}
   .log{display:grid;grid-template-columns:250px 1fr;gap:18px;padding:22px 0 56px;align-items:start}
-  .side{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;
-    backdrop-filter:blur(14px);position:sticky;top:20px;max-height:calc(100vh - 60px);overflow:auto}
-  .side .v{display:flex;align-items:center;justify-content:space-between;gap:8px;
-    padding:10px 12px;border-radius:11px;cursor:pointer;font-size:13.5px;color:var(--muted);
-    transition:.15s background,.15s color}
+  .side{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;backdrop-filter:blur(14px);
+    position:sticky;top:20px;max-height:calc(100vh - 60px);overflow:auto}
+  .side .v{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:11px;
+    cursor:pointer;font-size:13.5px;color:var(--muted);transition:.15s}
   .side .v:hover{background:rgba(43,138,114,.07);color:var(--ink)}
   .side .v.on{background:rgba(43,138,114,.13);color:var(--accent);font-weight:650}
   .side .v .tag{font-size:10px;padding:2px 7px;border-radius:999px;background:rgba(43,138,114,.14);color:var(--accent)}
-  .side .v .tag.new{background:var(--accent);color:#fff}
-
-  .detail{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 30px;
-    backdrop-filter:blur(14px);box-shadow:0 18px 44px rgba(18,33,29,.06);min-height:420px}
+  .detail{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px 30px;backdrop-filter:blur(14px);
+    box-shadow:0 18px 44px rgba(18,33,29,.06);min-height:420px}
   .detail h2{font-size:23px;margin:6px 0 4px;letter-spacing:-.2px}
   .detail .date{font-size:12px;color:var(--muted);letter-spacing:.3px}
   .detail h3{font-size:14.5px;margin:26px 0 8px;color:var(--accent)}
@@ -55,37 +43,36 @@
   .detail ul{margin:0;padding-left:20px;color:#3d5049;font-size:13.8px;line-height:1.9}
   .detail li b{color:var(--ink)}
   .detail p{font-size:13.8px;line-height:1.85;color:#3d5049}
-  .dl{display:inline-flex;align-items:center;gap:9px;margin-top:24px;padding:11px 18px;border-radius:12px;
+  .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px;align-items:center}
+  .dl{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:12px;
     background:linear-gradient(180deg,var(--accent-2),var(--accent));color:#fff;font-weight:600;font-size:14px;
     box-shadow:0 8px 22px rgba(31,107,88,.22)}
-  .dl small{font-weight:400;opacity:.85;font-size:11.5px}
-  .note{font-size:12px;color:var(--muted);margin-top:14px}
-  code{background:rgba(18,33,29,.06);padding:2px 6px;border-radius:6px;font-size:12px;
-    font-family:"SF Mono",ui-monospace,Menlo,monospace}
-  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px;
-    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
-  @media (max-width:820px){
-    .log{grid-template-columns:1fr}
-    .side{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto}
-    .side .v{white-space:nowrap}
-  }
+  .dl.ghost{background:rgba(255,255,255,.8);color:var(--accent);border:1px solid var(--line);box-shadow:none}
+  .dl small{font-weight:400;opacity:.8;font-size:11.5px}
+  .note{font-size:12px;color:var(--muted);margin-top:14px;line-height:1.7}
+  code{background:rgba(18,33,29,.06);padding:2px 6px;border-radius:6px;font-size:12px;font-family:"SF Mono",ui-monospace,Menlo,monospace}
+  .host{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(43,138,114,.12);color:var(--accent)}
+  .host.gh{background:rgba(18,33,29,.06);color:var(--muted)}
+  footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  @media (max-width:820px){.log{grid-template-columns:1fr}.side{position:static;max-height:none;display:flex;gap:6px;overflow-x:auto}.side .v{white-space:nowrap}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav>
-    <div class="brand"><img src="assets/icon-256.png" alt=""> 了了了岭工作室</div>
+    <div class="brand"><img src="assets/icon-256.png" alt=""> <span data-i18n="brand">了了了岭工作室</span></div>
     <div class="navlinks">
-      <a href="index.html">首页</a>
-      <a href="devlog.html" style="color:var(--accent)">开发日志</a>
+      <a href="index.html" data-keep-lang data-i18n="navHome">首页</a>
+      <a href="devlog.html" data-keep-lang style="color:var(--accent)" data-i18n="navLog">开发日志</a>
       <a href="https://github.com/LelelelingStudio/lelele-cleaner" target="_blank" rel="noopener">GitHub</a>
+      <button class="lang" id="langBtn">EN</button>
     </div>
   </nav>
 
   <header class="page">
-    <h1>开发日志</h1>
+    <h1 data-i18n="title">开发日志</h1>
     <div class="en">DEV LOG</div>
-    <p>每个版本的更新详情，从新到旧排。旧版本也能直接下载——想回退到哪个版本都行，链接就在对应版本里。</p>
+    <p data-i18n="lede">每个版本的更新详情，从新到旧排。本站托管最近三个中等版本（1.1.x / 1.2.x / 1.3.x）的安装包，更早的版本给 GitHub Release 直链。</p>
   </header>
 
   <div class="log">
@@ -94,150 +81,272 @@
   </div>
 
   <footer>
-    <div>© 了了了岭工作室 · 了了了助开发（LelelelingStudio · LeleleTools）</div>
-    <div>AGPL-3.0 · 必须保留出品署名</div>
+    <div data-i18n="credit">© 了了了岭工作室 · 了了了助开发（LelelelingStudio · LeleleTools）</div>
+    <div data-i18n="licenseNote">AGPL-3.0 · 必须保留出品署名</div>
   </footer>
 </div>
 
 <script>
+const I18N = {
+  zh: {
+    brand:"了了了岭工作室", navHome:"首页", navLog:"开发日志", title:"开发日志",
+    lede:"每个版本的更新详情，从新到旧排。本站托管最近三个中等版本（1.1.x / 1.2.x / 1.3.x）的安装包，更早的版本给 GitHub Release 直链。",
+    download:"下载", release:"GitHub Release", hosted:"本站托管", ghOnly:"GitHub 直链", newest:"最新", first:"首个版本",
+    credit:"© 了了了岭工作室 · 了了了助开发（LelelelingStudio · LeleleTools）", licenseNote:"AGPL-3.0 · 必须保留出品署名",
+    quaran:"提示：「应用已损坏 / 不完整」不是文件坏了，是 Gatekeeper 隔离标记。去系统设置 → 隐私与安全性点「仍要打开」，或执行",
+    hostedNote:"为了节省仓库体积，本站只保留最近三个中等版本系列的安装包；更早版本的下载直链指向 GitHub Release（不占仓库空间）。"
+  },
+  en: {
+    brand:"Leleleling Studio", navHome:"Home", navLog:"Dev log", title:"Dev log",
+    lede:"Release notes for every version, newest first. This site hosts the last three minor series (1.1.x / 1.2.x / 1.3.x); older builds link straight to their GitHub release.",
+    download:"Download", release:"GitHub release", hosted:"hosted here", ghOnly:"GitHub link", newest:"Latest", first:"First release",
+    credit:"© Leleleling Studio · built with 了了了助（LelelelingStudio · LeleleTools）", licenseNote:"AGPL-3.0 · attribution required",
+    quaran:"“App is damaged” is not a broken file — it is Gatekeeper's quarantine flag. Open System Settings → Privacy & Security and click “Open Anyway”, or run",
+    hostedNote:"To keep the repo small only the last three minor series are hosted here; older installers link to GitHub releases, which use no repo storage."
+  }
+};
+
+function getLang(){
+  const p = new URLSearchParams(location.search).get("lang");
+  if (p === "zh" || p === "en") return p;
+  const s = localStorage.getItem("lc.lang");
+  if (s === "zh" || s === "en") return s;
+  return (navigator.language || "en").toLowerCase().startsWith("zh") ? "zh" : "en";
+}
+let lang = getLang();
+localStorage.setItem("lc.lang", lang);
+const T = k => (I18N[lang][k] ?? I18N.zh[k] ?? k);
+let current = 0;
+
+function setLang(l){
+  lang = l;
+  localStorage.setItem("lc.lang", l);
+  const u = new URL(location.href);
+  u.searchParams.set("lang", l);
+  history.replaceState(null, "", u);
+  document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+  document.getElementById("langBtn").textContent = l === "zh" ? "EN" : "中文";
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = T(el.dataset.i18n); });
+  document.querySelectorAll("[data-keep-lang]").forEach(a => {
+    const href = a.getAttribute("href").split("?")[0];
+    a.setAttribute("href", href + "?lang=" + l);
+  });
+  document.title = (l === "zh" ? "开发日志" : "Dev log") + " · Lelele Cleaner";
+  renderSide(); render(current);
+}
+
+const REL = "https://github.com/LelelelingStudio/lelele-cleaner/releases";
+const FILES = REL + "/download";
+
 const V = [
 {
-  v:"1.3.3", date:"2026-12-01", size:"5.4 MB", file:"downloads/LeleleCleaner-1.3.3.dmg", tag:"最新",
-  body:`
-  <h3>修复「进文件夹显示 0B」</h3>
-  <p>根因：体积表只记目录不记文件，钻取到「只有文件、没有子目录」的文件夹就什么都看不到。现在会按真实体积补齐，并把这个目录里直接躺着的文件逐项列出来（最多 60 个，其余合并成「其它文件」）。</p>
+  v:"1.4.0", minor:"1.4", date:"2026-12-01", size:"5.4 MB",
+  zh:`<h3>内置一个图形化的「活动监视器」</h3>
+  <ul><li><b>内存环形图</b>：wired / active / compressed / free 四段，中间直接写已用百分比，比系统那个数字表格好懂。</li>
+  <li><b>CPU 迷你曲线</b>：2 分钟滚动窗口，扫盘卡顿时能立刻看出是不是自己吃的。</li>
+  <li><b>网络上下行双曲线</b>：随时知道当下有没有东西在偷跑流量。</li>
+  <li>进程列表按 CPU 排序，每行一个「结束进程」按钮，不用再开活动监视器。</li></ul>
+  <h3>菜单栏常驻</h3>
+  <p>菜单栏多一个小图标，标题实时显示可用空间；点开可直接「打开主窗口 / 一键清理 / 退出」。窗口关掉应用也不会退，随时能叫回来。</p>
+  <h3>细节</h3>
+  <ul><li>采样 1.5 秒一次，开销可忽略；菜单栏标题 15 秒刷新一次。</li>
+  <li>不想常驻可以设 <code>LEL_NOMENUBAR=1</code> 启动。</li></ul>`,
+  en:`<h3>A graphical Activity Monitor, built in</h3>
+  <ul><li><b>Memory ring</b>: wired / active / compressed / free as four arcs, with the used percentage in the middle — far easier to read than the system's number grid.</li>
+  <li><b>CPU sparkline</b>: a rolling two-minute window, so you can tell instantly whether the scanner is the thing eating the CPU.</li>
+  <li><b>Network up/down lines</b>: see at a glance whether something is quietly using bandwidth.</li>
+  <li>The process list is sorted by CPU and every row has a “Quit” button — no need to open Activity Monitor.</li></ul>
+  <h3>Menu bar resident</h3>
+  <p>A small item appears in the menu bar showing free space in its title. Click it to open the main window, run a one-click clean, or quit. Closing the window no longer quits the app.</p>
+  <h3>Details</h3>
+  <ul><li>Samples every 1.5 s; the menu bar title refreshes every 15 s.</li>
+  <li>Start with <code>LEL_NOMENUBAR=1</code> to opt out.</li></ul>`
+},
+{
+  v:"1.3.3", minor:"1.3", date:"2026-12-01", size:"5.4 MB",
+  zh:`<h3>修复「进文件夹显示 0B」</h3>
+  <p>根因：体积表只记目录不记文件，钻取到「只有文件、没有子目录」的文件夹就什么都看不到。现在按真实体积补齐，并把这个目录里直接躺着的文件逐项列出（最多 60 个，其余合并成「其它文件」）。</p>
   <h3>思维导图改成真正的树</h3>
-  <ul>
-    <li>缩进 + 连接线（竖线沿祖先层级延续、末端拐肘接到节点），一眼看清层级。</li>
-    <li>节点前有折叠箭头，可逐级折叠；折叠状态扫描结束也不会被重置。</li>
-    <li>每行带占比小条与体积，「还有 N 项…」点一下再展开 100 项。</li>
-  </ul>
+  <ul><li>缩进 + 连接线（竖线沿祖先层级延续、末端拐肘接到节点）。</li>
+  <li>节点前有折叠箭头，可逐级折叠；扫描结束后折叠状态不被重置。</li>
+  <li>每行带占比小条与体积，「还有 N 项…」每次再展开 100 项。</li></ul>
   <h3>存储空间（对齐系统设置）</h3>
-  <ul>
-    <li>工具箱新增<b>存储空间</b>页：应用程序 / 照片 / 音乐 / 影片 / 邮件 / 信息 / 文稿 / 桌面 / 下载 / 开发者 / 系统数据 全部列出，带百分比和分段条。</li>
-    <li>每类都能一键在访达里打开，也能直接跳到系统设置的「储存空间」对照。</li>
-  </ul>
+  <ul><li>工具箱新增<b>存储空间</b>页：应用程序 / 照片 / 音乐 / 影片 / 邮件 / 信息 / 文稿 / 桌面 / 下载 / 开发者 / 系统数据。</li>
+  <li>带百分比与分段条，每类可一键在访达打开，也能跳到系统设置的「储存空间」对照。</li></ul>
   <h3>顺手抓到一个 78 GB 垃圾</h3>
-  <p>扫描现在会检查临时目录里的「代码签名克隆」——应用更新时留下的整份副本（这次在测试机上发现 Chrome 留下的 78 GB）。属于可再生缓存，默认勾为安全项。</p>`
+  <p>扫描会检查临时目录里的「代码签名克隆」——应用更新留下的整份副本（测试机上发现 Chrome 留下的 78 GB）。属于可再生缓存，默认勾为安全项。</p>`,
+  en:`<h3>Fixed: drilling into a folder showed 0 B</h3>
+  <p>The size table only stored directories, so a folder holding just files rendered empty. It now falls back to the real size and lists the files sitting directly in that folder (60 max, the rest folded into “Other files”).</p>
+  <h3>The tree view is an actual tree now</h3>
+  <ul><li>Indentation plus connector lines that continue down each ancestor level and end in an elbow at the node.</li>
+  <li>Collapse chevrons on every parent; collapse state survives the end of a scan.</li>
+  <li>Each row carries a share bar and size; “N more…” reveals another 100 items.</li></ul>
+  <h3>Storage, aligned with System Settings</h3>
+  <ul><li>New <b>Storage</b> tab: Applications / Photos / Music / Movies / Mail / Messages / Documents / Desktop / Downloads / Developer / System Data.</li>
+  <li>Percentages, a segmented bar, one-click reveal in Finder, and a jump to System Settings → Storage.</li></ul>
+  <h3>Found 78 GB of junk on the way</h3>
+  <p>The scanner now checks for “code-sign clones” in the temp folder — full copies left behind by app updates (78 GB from Chrome on the test machine). Regenerable cache, pre-ticked as safe.</p>`
 },
 {
-  v:"1.3.2", date:"2026-12-01", size:"5.3 MB", file:"downloads/LeleleCleaner-1.3.2.dmg", tag:"",
-  body:`
-  <h3>卸载器全面重做</h3>
-  <ul>
-    <li><b>任意位置都能卸</b>：<code>/Applications</code>、<code>~/Applications</code>、以及它们下面一层子目录里的 App（Chrome Apps、旧安装器目录）都会列出来。</li>
-    <li><b>残留边扫边列</b>：扫到一项就立刻显示一项，不用等整个扫描跑完。</li>
-    <li><b>没扫完也能删</b>：确认框会写「还在扫描残留，未扫完也可以直接删除」，点「直接删除」立刻执行。</li>
-    <li><b>手动重新扫描</b>：每个 App 展开后都有「重新扫描残留」按钮，随时重来。</li>
-    <li><b>逐项勾选</b>：残留列表带复选框，哪些跟着一起删由你决定，还能「全选 / 全不选」。</li>
-    <li><b>扫不动就提权</b>：属于 root 的 App 移到废纸篓失败时，自动改用系统原生密码框提权，最后仍然是「移到废纸篓」，可恢复。</li>
-  </ul>
+  v:"1.3.2", minor:"1.3", date:"2026-12-01", size:"5.3 MB",
+  zh:`<h3>卸载器全面重做</h3>
+  <ul><li><b>任意位置都能卸</b>：<code>/Applications</code>、<code>~/Applications</code> 及其下一层子目录里的 App 都会列出。</li>
+  <li><b>残留边扫边列</b>：扫到一项就显示一项。</li>
+  <li><b>没扫完也能删</b>：确认框直接写「还在扫描残留，未扫完也可以直接删除」。</li>
+  <li><b>手动重新扫描</b>：每个 App 展开后都有按钮。</li>
+  <li><b>逐项勾选</b>：残留列表带复选框，可全选 / 全不选。</li>
+  <li><b>扫不动就提权</b>：root 拥有的 App 移动失败时自动弹系统原生密码框，最终仍落在废纸篓，可恢复。</li></ul>
   <h3>残留匹配范围</h3>
-  <p>用户与系统两级 Library：Application Support、Caches、Containers、Group Containers、Application Scripts、HTTPStorages、WebKit、Saved Application State、Logs、Preferences、LaunchAgents、LaunchDaemons、PrivilegedHelperTools、Cookies、<code>~/.config</code>。匹配键是 Bundle ID、显示名、Bundle ID 末段，避免误伤同名前缀的无关目录。</p>`
+  <p>用户与系统两级 Library 的 Application Support / Caches / Containers / Group Containers / Application Scripts / HTTPStorages / WebKit / Saved Application State / Logs / Preferences / LaunchAgents / LaunchDaemons / PrivilegedHelperTools / Cookies，以及 <code>~/.config</code>。</p>`,
+  en:`<h3>Uninstaller rebuilt</h3>
+  <ul><li><b>Any location</b>: apps in <code>/Applications</code>, <code>~/Applications</code> and one level of subfolders are all listed.</li>
+  <li><b>Leftovers stream in</b>: each hit appears the moment it is found.</li>
+  <li><b>Delete while scanning</b>: the confirm sheet says so and offers “Delete anyway”.</li>
+  <li><b>Manual rescan</b> button on every expanded app.</li>
+  <li><b>Per-item checkboxes</b> with select all / none.</li>
+  <li><b>Escalate when needed</b>: root-owned apps trigger the native password prompt, still landing in the Trash (reversible).</li></ul>
+  <h3>Where leftovers are matched</h3>
+  <p>Both user and system Library: Application Support / Caches / Containers / Group Containers / Application Scripts / HTTPStorages / WebKit / Saved Application State / Logs / Preferences / LaunchAgents / LaunchDaemons / PrivilegedHelperTools / Cookies, plus <code>~/.config</code>.</p>`
 },
 {
-  v:"1.3.1", date:"2026-12-01", size:"5.3 MB", file:"downloads/LeleleCleaner-1.3.1.dmg", tag:"",
-  body:`
-  <h3>思维导图与地图并排</h3>
-  <ul>
-    <li><b>Tree 视图</b>：和存储地图共用同一份扫描结果，边扫边出，扫到多少显示多少。</li>
-    <li><b>地图 / 导图 / 并排</b>：顶部三段切换，默认并排，两个视图对着看。</li>
-    <li><b>双向高亮</b>：鼠标停在地图方块上，导图里对应节点亮；停在导图行上，地图方块描边亮。</li>
-    <li><b>折叠记忆</b>：任意层级可折叠，扫描结束后折叠状态不会被重置，没扫完的部分扫完了也不展开。</li>
-    <li><b>每层 40 项 + 渐进展开</b>：子项太多时显示「还有 N 项…」，每次追加 100 项。</li>
-  </ul>
+  v:"1.3.1", minor:"1.3", date:"2026-12-01", size:"5.3 MB",
+  zh:`<h3>思维导图与地图并排</h3>
+  <ul><li><b>Tree 视图</b>：与存储地图共用同一份扫描结果，边扫边出。</li>
+  <li><b>地图 / 导图 / 并排</b> 三段切换，默认并排。</li>
+  <li><b>双向高亮</b>：悬停地图方块，导图对应节点亮；悬停导图行，地图方块描边亮。</li>
+  <li><b>折叠记忆</b>：扫描结束后折叠状态不被重置。</li></ul>
   <h3>权限不再全往系统设置赶</h3>
-  <ul>
-    <li>新增<b>管理员权限</b>：点一下弹系统原生密码框，只在本次运行有效，不保存密码。</li>
-    <li>文件夹 / 照片 / 通知 / 登录项 都是一键原生弹窗。</li>
-    <li>完全磁盘访问如实标注「苹果限制：只能去系统设置」。</li>
-  </ul>
+  <ul><li>新增<b>管理员权限</b>：点一下弹系统原生密码框，仅本次运行有效。</li>
+  <li>文件夹 / 照片 / 通知 / 登录项 都是一键原生弹窗。</li>
+  <li>完全磁盘访问如实标注「苹果限制：只能去系统设置」。</li></ul>
   <h3>关于页</h3>
-  <p>署名改为 <b>了了了岭工作室 · 了了了助开发</b>（LelelelingStudio · LeleleTools）。</p>`
+  <p>署名改为 <b>了了了岭工作室 · 了了了助开发</b>（LelelelingStudio · LeleleTools）。</p>`,
+  en:`<h3>Tree view next to the map</h3>
+  <ul><li><b>Tree view</b> shares the same scan result and fills in as it scans.</li>
+  <li><b>Map / Tree / Side by side</b>, defaulting to side by side.</li>
+  <li><b>Two-way highlight</b>: hovering a map cell lights the tree node and vice versa.</li>
+  <li><b>Collapse memory</b> survives the end of a scan.</li></ul>
+  <h3>Permissions stop bouncing you to Settings</h3>
+  <ul><li>New <b>Administrator access</b>: one click, native password sheet, valid for this run only.</li>
+  <li>Folders / Photos / Notifications / Login items are one-click native prompts.</li>
+  <li>Full Disk Access is honestly labelled as Apple-restricted.</li></ul>
+  <h3>About page</h3>
+  <p>Credit line: <b>Leleleling Studio · developed with 了了了助</b>.</p>`
 },
 {
-  v:"1.3.0", date:"2026-12-01", size:"5.2 MB", file:"downloads/LeleleCleaner-1.3.0.dmg", tag:"",
-  body:`
-  <h3>存储地图两个硬 bug</h3>
-  <ul>
-    <li><b>永远卡在「计算中」</b>：<code>du</code> 的错误输出写满了管道却没人读，子进程永久阻塞。改成丢弃 stderr。</li>
-    <li><b>扫完显示 0 项</b>：取消时 stdout 被清空，界面拿不到数据。现在有了完整的体积表，取消也能出图。</li>
-    <li><b>速度 35.6s → 12.6s</b>（109 万项）：<code>getattrlistbulk</code> 批量系统调用 + 顶层目录并发。</li>
-    <li><b>改层级不再重扫</b>：结果存成「路径 → 体积」全集，层级 1–8 与钻取都是内存切片，毫秒级。</li>
-    <li><b>边扫边画</b>：先出顶层骨架，每完成一个目录就立刻重排，配 🔍 进度条。</li>
-  </ul>
+  v:"1.3.0", minor:"1.3", date:"2026-12-01", size:"5.2 MB",
+  zh:`<h3>存储地图两个硬 bug</h3>
+  <ul><li><b>永远卡在「计算中」</b>：子进程 stderr 填满管道没人读，永久阻塞。改为丢弃。</li>
+  <li><b>扫完显示 0 项</b>：取消时 stdout 被清空。现在有完整体积表，取消也能出图。</li>
+  <li><b>35.6s → 12.6s</b>（109 万项）：<code>getattrlistbulk</code> 批量调用 + 顶层目录并发。</li>
+  <li><b>改层级不再重扫</b>：结果存成「路径 → 体积」全集，切层级与钻取都是内存切片。</li>
+  <li><b>边扫边画</b>：先出骨架，每完成一个目录立刻重排，配 🔍 进度条。</li></ul>
   <h3>系统设置深链修复</h3>
-  <p>原来那张面板 ID 表在本机根本不存在，<code>open</code> 失败走兜底，于是永远落在「通用」。现在启动时枚举 ExtensionKit 扩展读真实标识符，入口扩到 16 个。</p>
+  <p>原面板 ID 表在本机不存在，<code>open</code> 失败走兜底，于是永远落在「通用」。改为运行时枚举 ExtensionKit 扩展读真实标识符，入口扩到 16 个。</p>
   <h3>新增</h3>
-  <ul>
-    <li><b>权限体检页</b>：6 项权限各写清「为什么需要 / 拒绝的影响 / 一键申请」。</li>
-    <li><b>全局 🔍 进度条</b>：阶段文案 + 百分比 + 取消。</li>
-    <li><b>删除策略重写</b>：缓存类可再生垃圾彻底删除；其余一律进 <code>deleted by LeleleCleaner</code>。</li>
-  </ul>`
+  <ul><li><b>权限体检页</b>：6 项权限各写清用途与拒绝影响。</li>
+  <li><b>全局 🔍 进度条</b>。</li>
+  <li><b>删除策略重写</b>：可再生垃圾彻底删；其余进 <code>deleted by LeleleCleaner</code>。</li></ul>`,
+  en:`<h3>Two hard bugs in the storage map</h3>
+  <ul><li><b>Stuck on “calculating” forever</b>: the child process filled a pipe nobody read. stderr is discarded now.</li>
+  <li><b>0 items after scanning</b>: cancelling wiped stdout. A full size table now survives cancellation.</li>
+  <li><b>35.6s → 12.6s</b> (1.09M entries): batched <code>getattrlistbulk</code> plus per-top-folder concurrency.</li>
+  <li><b>Depth changes no longer rescan</b>: everything is sliced from an in-memory path→size table.</li>
+  <li><b>Streaming draw</b>: skeleton first, each finished folder reflows the map immediately, with a 🔍 progress bar.</li></ul>
+  <h3>System Settings deep links fixed</h3>
+  <p>The old pane-ID table does not exist on current macOS, so <code>open</code> always fell back to General. Panes are resolved at runtime from ExtensionKit bundles — 16 entries.</p>
+  <h3>Also new</h3>
+  <ul><li><b>Permissions health page</b> with purpose and impact for each of 6 permissions.</li>
+  <li><b>Global 🔍 progress bar</b>.</li>
+  <li><b>New deletion policy</b>: regenerable junk is removed outright; everything else goes to <code>deleted by LeleleCleaner</code>.</li></ul>`
 },
 {
-  v:"1.2", date:"2026-12-01", size:"5.1 MB", file:"downloads/LeleleCleaner-1.2.dmg", tag:"",
-  body:`
-  <h3>名字与签名</h3>
-  <ul>
-    <li><b>全英文命名</b>：<code>/Applications/LeleleCleaner.app</code>，显示名 <b>Lelele Cleaner</b>，DMG 卷名 <b>Lelele Cleaner</b>；中文只作副标题。</li>
-    <li><b>修复打包签名</b>：1.0 / 1.1 的 DMG 在签名之后才塞背景图，导致 sealed resource 不匹配，这正是「应用已损坏」的一个真实来源。现在塞图后重新 <code>codesign</code>。</li>
-    <li>网站与 README 的卸载隔离标记命令同步为 <code>LeleleCleaner.app</code>。</li>
-  </ul>`
+  v:"1.2", minor:"1.2", date:"2026-12-01", size:"5.1 MB",
+  zh:`<h3>名字与签名</h3>
+  <ul><li><b>全英文命名</b>：<code>/Applications/LeleleCleaner.app</code>，显示名 <b>Lelele Cleaner</b>，DMG 卷名 <b>Lelele Cleaner</b>，中文只作副标题。</li>
+  <li><b>修复打包签名</b>：1.0 / 1.1 的 DMG 在签名之后才塞背景图，导致 sealed resource 不匹配——这正是「应用已损坏」的一个真实来源。现在塞图后重新 <code>codesign</code>。</li></ul>`,
+  en:`<h3>Names and signing</h3>
+  <ul><li><b>English everywhere</b>: <code>/Applications/LeleleCleaner.app</code>, display name <b>Lelele Cleaner</b>, volume name <b>Lelele Cleaner</b>; Chinese remains a subtitle.</li>
+  <li><b>Packaging signature fixed</b>: 1.0 / 1.1 injected the background into the bundle after signing, breaking the sealed resource — a real cause of “app is damaged”. Re-signed after staging now.</li></ul>`
 },
 {
-  v:"1.1", date:"2026-12-01", size:"5.1 MB", file:"downloads/LeleleCleaner-1.1.dmg", tag:"",
-  body:`
-  <h3>新增</h3>
-  <ul>
-    <li><b>系统设置页</b>：机型、芯片、内存、序列号（掩码）、磁盘型号与格式、启动盘、电池、热状态、运行时长；12 个系统面板一键直达。</li>
-    <li><b>应用内升级</b>：静默检查 Releases，左下角出现「可以升级 · Upgrade available」，可一键下载、替换并重启。</li>
-    <li><b>分类筛选</b>：风险等级、大小段、自定义区间，并能「选中筛选结果」批量勾选。</li>
-    <li><b>DMG 改进</b>：中英双语安装指引背景；卷图标换成带 ⏬ 的 ⏬ 品牌图标；背景里写清「应用已损坏」该怎么办。</li>
-  </ul>`
+  v:"1.1", minor:"1.1", date:"2026-12-01", size:"5.1 MB",
+  zh:`<h3>新增</h3>
+  <ul><li><b>系统设置页</b>：机型、芯片、内存、序列号（掩码）、磁盘型号与格式、启动盘、电池、热状态、运行时长；12 个面板一键直达。</li>
+  <li><b>应用内升级</b>：左下角出现「可以升级 · Upgrade available」，一键下载、替换并重启。</li>
+  <li><b>分类筛选</b>：风险等级、大小段、自定义区间，可「选中筛选结果」批量勾选。</li>
+  <li><b>DMG 改进</b>：中英双语安装指引背景，卷图标带 ⬇ 徽标。</li></ul>`,
+  en:`<h3>New</h3>
+  <ul><li><b>System page</b>: model, chip, memory, masked serial, disk model and format, boot volume, battery, thermal state, uptime; 12 one-click Settings panes.</li>
+  <li><b>In-app update</b>: “Upgrade available” in the bottom-left, one click to download, replace and relaunch.</li>
+  <li><b>Smart filters</b>: risk level, size bands, custom range, then select the whole filtered batch.</li>
+  <li><b>DMG polish</b>: bilingual install background, volume icon with a download badge.</li></ul>`
 },
 {
-  v:"1.0", date:"2026-12-01", size:"3.6 MB", file:"downloads/LeleleCleaner-1.0.dmg", tag:"首个版本",
-  body:`
-  <h3>首个公开版本</h3>
-  <ul>
-    <li>存储地图：矩形嵌套、点击钻取、层级 1–8</li>
-    <li>内容查重（头尾 64 KB 指纹）+ 同名项目</li>
-    <li>缓存 / 残留 / 大文件扫描，风险三级，默认只勾安全项</li>
-    <li>内置命令行 <code>lclean</code>（scan / tree / dupes / big / types / clean --dry-run）</li>
-    <li>扫描可取消、进程与内存面板、中英双语</li>
-    <li>完全本地：无账号、无上传、无遥测</li>
-  </ul>`
+  v:"1.0", minor:"1.0", date:"2026-12-01", size:"3.6 MB",
+  zh:`<h3>首个公开版本</h3>
+  <ul><li>存储地图：矩形嵌套、点击钻取、层级 1–8</li>
+  <li>内容查重（头尾 64 KB 指纹）+ 同名项目</li>
+  <li>缓存 / 残留 / 大文件扫描，风险三级，默认只勾安全项</li>
+  <li>内置命令行 <code>lclean</code>（scan / tree / dupes / big / types / clean --dry-run）</li>
+  <li>扫描可取消、进程与内存面板、中英双语</li>
+  <li>完全本地：无账号、无上传、无遥测</li></ul>`,
+  en:`<h3>First public release</h3>
+  <ul><li>Storage map: nested rectangles, click to drill, depth 1–8</li>
+  <li>Duplicate finder (head/tail 64 KB fingerprint) plus name matches</li>
+  <li>Cache / leftover / large-file scans with three risk levels, safe pre-selected</li>
+  <li>Bundled <code>lclean</code> CLI (scan / tree / dupes / big / types / clean --dry-run)</li>
+  <li>Cancellable scans, process and memory panel, bilingual UI</li>
+  <li>Fully local: no account, no upload, no telemetry</li></ul>`
 }
 ];
 
-const side = document.getElementById('side');
-const detail = document.getElementById('detail');
+const minors = [...new Set(V.map(x => x.minor))].sort((a, b) => {
+  const pa = a.split(".").map(Number), pb = b.split(".").map(Number);
+  return (pb[0] - pa[0]) || (pb[1] - pa[1]);
+});
+const HOSTED = new Set(minors.slice(0, 3));
 
-function render(i){
-  document.querySelectorAll('.side .v').forEach((el,k)=>el.classList.toggle('on', k===i));
-  const d = V[i];
-  detail.innerHTML = `
-    <div class="date">${d.date}</div>
-    <h2>Lelele Cleaner ${d.v}</h2>
-    ${d.body}
-    <a class="dl" href="${d.file}" download>⬇ 下载 ${d.v} <small>${d.size} · macOS 14+</small></a>
-    <div class="note">提示：「应用已损坏 / 不完整」不是文件坏了，是 Gatekeeper 隔离标记。去系统设置 → 隐私与安全性点「仍要打开」，或执行
-      <code>xattr -dr com.apple.quarantine "/Applications/LeleleCleaner.app"</code></div>`;
-  history.replaceState(null,'','#'+d.v);
+const fileName = v => `LeleleCleaner-${v}.dmg`;
+const downloadURL = it => HOSTED.has(it.minor) ? `downloads/${fileName(it.v)}` : `${FILES}/v${it.v}/${fileName(it.v)}`;
+const releaseURL = it => `${REL}/tag/v${it.v}`;
+
+const side = document.getElementById("side");
+const detail = document.getElementById("detail");
+
+function renderSide(){
+  side.innerHTML = "";
+  V.forEach((d, i) => {
+    const el = document.createElement("div");
+    el.className = "v" + (i === current ? " on" : "");
+    const tag = i === 0 ? `<span class="tag">${T("newest")}</span>` : (d.v === "1.0" ? `<span class="tag">${T("first")}</span>` : "");
+    el.innerHTML = `<span>${d.v}</span>${tag}`;
+    el.onclick = () => { current = i; renderSide(); render(i); };
+    side.appendChild(el);
+  });
 }
 
-V.forEach((d,i)=>{
-  const el = document.createElement('div');
-  el.className='v';
-  el.innerHTML = `<span>${d.v}</span>${d.tag?`<span class="tag ${d.tag==='最新'?'new':''}">${d.tag}</span>`:''}`;
-  el.onclick = ()=>render(i);
-  side.appendChild(el);
-});
+function render(i){
+  const d = V[i], hosted = HOSTED.has(d.minor);
+  detail.innerHTML = `
+    <div class="date">${d.date} · ${d.size} ·
+      <span class="host ${hosted ? "" : "gh"}">${hosted ? T("hosted") : T("ghOnly")}</span></div>
+    <h2>Lelele Cleaner ${d.v}</h2>
+    ${lang === "zh" ? d.zh : d.en}
+    <div class="actions">
+      <a class="dl" href="${downloadURL(d)}" ${hosted ? "download" : 'target="_blank" rel="noopener"'}>⬇ ${T("download")} ${d.v} <small>${d.size} · macOS 14+</small></a>
+      <a class="dl ghost" href="${releaseURL(d)}" target="_blank" rel="noopener">↗ ${T("release")}</a>
+    </div>
+    <div class="note">${T("quaran")}<br><code>xattr -dr com.apple.quarantine "/Applications/LeleleCleaner.app"</code></div>
+    <div class="note">${T("hostedNote")}</div>`;
+  history.replaceState(null, "", "?lang=" + lang + "#" + d.v);
+}
 
-const hash = location.hash.replace('#','');
-const start = Math.max(0, V.findIndex(x=>x.v===hash));
-render(start);
+document.getElementById("langBtn").addEventListener("click", () => setLang(lang === "zh" ? "en" : "zh"));
+const hash = location.hash.replace("#", "");
+const idx = V.findIndex(x => x.v === hash);
+current = idx >= 0 ? idx : 0;
+setLang(lang);
 </script>
 </body>
 </html>

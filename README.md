@@ -3,7 +3,7 @@
 好看、透明、可还原的 macOS 清理工具，来自 **了了了岭工作室 (Leleleling Studio)**。
 
 > 下载页：https://cleaner.leleleling.site/
-> 直接下载：`downloads/LeleleCleaner-1.3.3.dmg`（约 5.3 MB，macOS 14+）
+> 直接下载：`downloads/LeleleCleaner-1.4.0.dmg`（约 5.3 MB，macOS 14+）
 
 ![icon](assets/icon-256.png)
 
@@ -49,3 +49,13 @@
 详见 [NOTICE](NOTICE) 与 [LICENSE](LICENSE)。
 
 © 2026 了了了岭工作室 · Leleleling Studio
+
+## Star History
+
+<a href="https://www.star-history.com/?repos=lelelelingstudio%2Flelele-cleaner&type=date&legend=top-left">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=lelelelingstudio/lelele-cleaner&type=date&theme=dark&legend=top-left" />
+  <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=lelelelingstudio/lelele-cleaner&type=date&legend=top-left" />
+  <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=lelelelingstudio/lelele-cleaner&type=date&legend=top-left" />
+</picture>
+</a>
