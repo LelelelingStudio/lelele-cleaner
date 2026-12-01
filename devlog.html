@@ -140,6 +140,39 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.4.1", minor:"1.4", date:"2026-12-01", size:"5.5 MB",
+  zh:`<h3>桌面悬浮球</h3>
+  <ul><li>屏幕上一个小圆球，环显示已用比例，中间直接写还剩多少 GB。</li>
+  <li>拖到任意位置（位置会记住），单击打开主窗口，⌥ 单击直接开始清理，右键有菜单。</li>
+  <li>不想要了：右键「隐藏悬浮球」，或菜单栏里取消勾选。</li></ul>
+  <h3>图片压缩 / 转格式</h3>
+  <ul><li>选图片或整个文件夹，JPEG / PNG / HEIC 随便转，质量 30–100 可调，最长边可缩到 4096/2048/1600/1080。</li>
+  <li><b>原图不动</b>，结果放在同目录的 <code>lclean-images</code> 里，逐项显示压缩前后体积与省下多少。</li>
+  <li>如果压完反而更大，会自动保留原图，不会让你白亏。</li></ul>
+  <h3>网速测试 + 画质量化</h3>
+  <ul><li>25 MB 实测下载速度，带进度条与实时曲线，历史记录留最近 10 次。</li>
+  <li>直接把网速翻译成「这个速度能看什么画质」：360p / 720p / 1080p / 1440p / 4K / 4K HDR 每小时流量、能不能直接播、要缓冲几秒、1 分钟片要下多久。</li>
+  <li>走 Cloudflare 测速端点，不经过我们的服务器。</li></ul>
+  <h3>命令行改版</h3>
+  <ul><li><code>lclean</code> 输出统一英文（脚本、复制粘贴都不出乱码），每个参数的详细中文解释都在图形界面的「命令行」页。</li>
+  <li>所有耗时命令都带进度条（扫描缓存、测文件夹体积、找重复、搬废纸篓…），跑起来能看到扫了多久。</li></ul>`,
+  en:`<h3>Desktop floating ball</h3>
+  <ul><li>A small ball on screen: the ring shows how full the disk is, the middle shows free GB.</li>
+  <li>Drag it anywhere (position is remembered); click opens the main window, ⌥-click starts a clean, right-click opens a menu.</li>
+  <li>Don't want it: right-click → Hide, or untick it in the menu bar.</li></ul>
+  <h3>Image compression / conversion</h3>
+  <ul><li>Pick files or a whole folder, convert between JPEG / PNG / HEIC, quality 30–100, max edge 4096/2048/1600/1080.</li>
+  <li><b>Originals are never touched</b>; output lands in a <code>lclean-images</code> folder beside them, with before/after size per file.</li>
+  <li>If a result would be bigger than the original, the original is kept — no accidental losses.</li></ul>
+  <h3>Speed test, translated into picture quality</h3>
+  <ul><li>25 MB real download with a progress bar and live curve; last 10 runs are kept.</li>
+  <li>Turns the number into something usable: per-hour data for 360p / 720p / 1080p / 1440p / 4K / 4K HDR, whether it plays instantly, buffer time, and how long a one-minute clip takes.</li>
+  <li>Uses Cloudflare's endpoint; nothing goes through our servers.</li></ul>
+  <h3>Command line overhaul</h3>
+  <ul><li><code>lclean</code> now speaks English only (clean for scripts and copy-paste); the full explanation of every flag lives in the app's Command Line page.</li>
+  <li>Every slow command draws a progress bar — cache scan, folder measuring, duplicate hunting, moving to Trash.</li></ul>`
+},
+{
   v:"1.4.0", minor:"1.4", date:"2026-12-01", size:"5.4 MB",
   zh:`<h3>内置一个图形化的「活动监视器」</h3>
   <ul><li><b>内存环形图</b>：wired / active / compressed / free 四段，中间直接写已用百分比，比系统那个数字表格好懂。</li>
