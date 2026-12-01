@@ -1,0 +1,46 @@
+{
+  "updated": "2026-12-01",
+  "note": "一条功能一个 id。同一个 id 出现多次时，App 只取版本最高的那一条；最新一条带 removed:true 就不显示（等于这个功能被撤掉了）。App 更新弹窗列的是「当前版本 < 版本 <= 最新版本」之间的功能。",
+  "items": [
+    { "id": "trash-subfolder", "v": "1.3.0", "zh": "移入废纸篓的项目统一收进 ~/.Trash/deleted by LeleleCleaner，不再跟别的东西混在一起", "en": "Everything moved to Trash now goes into ~/.Trash/deleted by LeleleCleaner instead of mixing with other files" },
+    { "id": "clean-rules", "v": "1.3.0", "zh": "清理分级：可再生的缓存类直接删除，其余一律进废纸篓", "en": "Clear risk tiers: regenerable caches are deleted, everything else goes to Trash" },
+    { "id": "licensing", "v": "1.3.0", "zh": "AGPL-3.0 + NOTICE 署名：可以改，但不能闭源拿走", "en": "AGPL-3.0 plus a NOTICE: fork it freely, but it cannot be taken closed-source" },
+
+    { "id": "mindmap", "v": "1.3.1", "zh": "存储地图旁边加了树状思维导图，边扫边出，不用等扫完", "en": "A tree mind map next to the storage map, drawn while scanning instead of after" },
+    { "id": "map-tree-split", "v": "1.3.1", "zh": "地图 / 导图 / 并排三种视图，默认并排对照看", "en": "Map, tree and side-by-side views, defaulting to side-by-side" },
+    { "id": "hover-link", "v": "1.3.1", "zh": "地图与导图双向悬停高亮，鼠标停哪边另一边跟着亮", "en": "Two-way hover highlight between map and tree" },
+    { "id": "collapse-keep", "v": "1.3.1", "zh": "折叠状态会记住，重新扫描也不会被重置", "en": "Collapsed branches are remembered across rescans" },
+    { "id": "admin-perm", "v": "1.3.1", "zh": "需要 root 权限的操作可以直接弹密码框，不必先去系统设置", "en": "Root-only actions ask for the password right here instead of sending you to System Settings" },
+
+    { "id": "uninstaller", "v": "1.3.2", "zh": "卸载器：扫 /Applications 与 ~/Applications（含一层子目录），列出应用和残留文件", "en": "Uninstaller: scans /Applications and ~/Applications (one level deep) and lists apps with leftovers" },
+    { "id": "uninstall-while-scan", "v": "1.3.2", "zh": "残留还在扫就可以先删，不用等清单出完", "en": "You can start removing before the leftover scan finishes" },
+    { "id": "admin-move", "v": "1.3.2", "zh": "root 拥有的 App 移动失败时自动改用管理员权限搬进废纸篓", "en": "Root-owned apps that fail to move are retried with admin rights into the Trash" },
+
+    { "id": "zero-byte-fix", "v": "1.3.3", "zh": "修掉个别文件夹显示 0 B 的老问题，体积改用真实统计值", "en": "Fixed folders showing 0 B; sizes now come from the real totals" },
+    { "id": "real-tree", "v": "1.3.3", "zh": "思维导图重写成真正的树：连接线、折叠箭头、占比条一应俱全", "en": "Mind map rebuilt as a real tree with connectors, collapse arrows and share bars" },
+    { "id": "storage-pane", "v": "1.3.3", "zh": "新增存储空间页：11 类占用分段条 + 明细", "en": "New Storage page with a segmented bar and a breakdown of 11 categories" },
+    { "id": "sign-clone-cache", "v": "1.3.3", "zh": "code_sign_clone 这类签名克隆缓存也纳入可清理项", "en": "Signature-clone caches such as code_sign_clone are now cleanable items too" },
+
+    { "id": "monitor", "v": "1.4.0", "zh": "活动监视器：内存环形图、CPU 曲线、网络双线、进程榜（可结束进程）", "en": "Activity monitor: memory ring, CPU sparkline, network lines and a process list you can kill from" },
+    { "id": "menubar", "v": "1.4.0", "zh": "菜单栏常驻：随时看剩余空间，一键开窗或直接清理", "en": "Menu bar item: see free space at any time, open the window or clean in one click" },
+
+    { "id": "floating-ball", "v": "1.4.1", "zh": "桌面悬浮球：显示剩余空间，单击开窗、⌥ 单击清理、右键出菜单", "en": "Desktop floating ball showing free space; click to open, ⌥-click to clean, right-click for the menu" },
+    { "id": "image-tools", "v": "1.4.1", "zh": "图片压缩：JPEG / PNG / HEIC 互转，质量与最长边可调，压完更大就保留原图", "en": "Image compression: convert between JPEG, PNG and HEIC, tune quality and long edge, keeps the original if the result is bigger" },
+    { "id": "net-speed", "v": "1.4.1", "zh": "网速测试：实时 Mbps + 曲线，并换算成 360p 到 4K HDR 每小时流量", "en": "Speed test with live Mbps, a curve and per-hour data estimates from 360p to 4K HDR" },
+    { "id": "cli-english", "v": "1.4.1", "zh": "命令行全部改成英文并带进度条，图形界面里保留中文详解", "en": "CLI output is fully English with progress bars; the GUI keeps the detailed Chinese explanations" },
+
+    { "id": "scan-speed", "v": "1.4.3", "zh": "扫描大提速：体积表一次算完缓存起来，切层级、钻取都不再重扫", "en": "Much faster scans: the size table is computed once and cached, so switching levels or drilling in no longer rescans" },
+    { "id": "orphan-parallel", "v": "1.4.3", "zh": "残留扫描与缓存体积统计改成多路并行，lclean scan 从 30 秒级降到 2 秒级", "en": "Leftover and cache sizing now runs in parallel; lclean scan went from about 30 s to about 2 s" },
+    { "id": "monitor-procs", "v": "1.4.3", "zh": "修好进程榜进入页面却是空的，并且每 15 秒自动刷新", "en": "Fixed the empty process list on first open, now refreshed automatically every 15 s" },
+    { "id": "progress-stderr", "v": "1.4.3", "zh": "命令行进度条改走 stderr，lclean scan --json 可以直接管道给 jq", "en": "CLI progress moved to stderr, so lclean scan --json can be piped into jq" },
+    { "id": "single-instance", "v": "1.4.3", "zh": "不再重复开第二个 App：再点一次只是把已有窗口叫到前面", "en": "No more duplicate instances: opening again just brings the existing window forward" },
+    { "id": "crash-log", "v": "1.4.3", "zh": "加了崩溃日志，万一闪退能在 ~/Library/Application Support/LeleleCleaner/crash.log 里查原因", "en": "Crash log added: if it ever quits by itself, the reason lands in crash.log" },
+    { "id": "ball-clamp", "v": "1.4.3", "zh": "换显示器或拔掉外接屏后，悬浮球会自动夹回可见区域，不会「找不到了」", "en": "The ball is clamped back on screen after monitor changes instead of getting lost" },
+    { "id": "update-diff", "v": "1.4.3", "zh": "更新弹窗改成列出「你当前版本之后新增的功能」，一条一条列，不再是一大段 Release 文字", "en": "The update sheet now lists the features added since your version instead of dumping the whole release note" },
+    { "id": "update-banner", "v": "1.4.3", "zh": "有新版时窗口顶部滑下横幅并停留 8 秒，每次打开窗口都会提醒一次", "en": "A banner slides in for 8 seconds when an update exists, shown once each time the window opens" },
+    { "id": "update-inplace", "v": "1.4.3", "zh": "更新改成真正原地替换：装回同一个路径，Dock 和启动台的固定项不会失效，也不再留下多出来的 App", "en": "Updates now replace the app in place: same path, Dock and Launchpad pins keep working, and no duplicate app is left behind" },
+    { "id": "update-relaunch", "v": "1.4.3", "zh": "更新后先关掉旧界面再打开新版，跟豆包客户端一样干净", "en": "After updating, the old window closes first and the new version opens — same as the Doubao client" },
+    { "id": "perm-askall", "v": "1.4.3", "zh": "权限页加了一键申请：文件夹、照片、通知、管理员密码一次性走完", "en": "Permissions page has a one-click request for folders, photos, notifications and the admin password" },
+    { "id": "sheet-fix", "v": "1.4.3", "zh": "修掉从关于页点开更新弹窗时上半截发黑、鼠标划过才好的问题", "en": "Fixed the black top half in the update sheet when opened from About" }
+  ]
+}
