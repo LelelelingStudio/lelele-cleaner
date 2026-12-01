@@ -3,7 +3,7 @@
 好看、透明、可还原的 macOS 清理工具，来自 **了了了岭工作室 (Leleleling Studio)**。
 
 > 下载页：https://cleaner.leleleling.site/
-> 直接下载：`downloads/LeleleCleaner-1.0.dmg`（约 3.6 MB，macOS 14+）
+> 直接下载：`downloads/LeleleCleaner-1.1.dmg`（约 5.1 MB，macOS 14+）
 
 ![icon](assets/icon-256.png)
 
@@ -14,13 +14,17 @@
 - **可清理项扫描**：用户缓存、应用残留、大文件，按「安全 / 注意 / 谨慎」分级，默认只勾安全项。
 - **进程与内存**：本应用占用 + 内存 Top 12，扫描随时可取消。
 - **命令行 `lclean`**：`overview / scan / tree / dupes / names / big / types / clean / procs`，与界面共用同一套引擎。
+- **系统设置页**：机型 / 芯片 / 内存 / 序列号 / 磁盘型号 / 电池 / 运行时长，12 个系统设置面板一键直达。
+- **应用内升级**：左下角「可以升级」→ 下载 DMG → 替换 /Applications → 重启；检查走 GitHub Releases，无需后端。
+- **分类筛选**：按风险等级、大小段（如 100–500 MB）或自定义区间筛选，并可一键选中筛选结果。
 - **中英双语**：默认跟随系统，非中文回退英文；支持手动切换。
 - **完全本地**：无账号、无上传、无遥测；清理先移入 `废纸篓/豆包清理的东西/`。
 
 ## 安装
 
 1. 下载 DMG，把 App 拖进「应用程序」。
-2. 首次打开被 Gatekeeper 拦下时：右键 → 打开；或执行
+2. 若提示「应用已损坏 / 不完整，移到废纸篓」，那不是文件坏了，是 Gatekeeper 隔离标记：
+   系统设置 → 隐私与安全性 → 在「安全性」里点「仍要打开」；或直接执行
    ```bash
    xattr -dr com.apple.quarantine "/Applications/了了了清理工具.app"
    ```

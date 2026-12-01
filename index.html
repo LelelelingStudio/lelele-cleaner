@@ -82,6 +82,12 @@
   pre{background:#0f1a17;color:#d6efe6;border-radius:12px;padding:14px 16px;overflow:auto;
     font-size:12.5px;line-height:1.6;font-family:"SF Mono",ui-monospace,Menlo,monospace}
   .note{font-size:12.5px;color:var(--muted);margin-top:10px}
+  .warnbox{margin:16px 0 4px;padding:16px 18px;border-radius:14px;
+    background:rgba(196,94,32,.07);border:1px solid rgba(196,94,32,.22)}
+  .warnhead{font-size:14.5px;font-weight:650;color:#8a4413}
+  .warnbox p{font-size:13px;line-height:1.75;color:#7a5b44;margin:8px 0}
+  .warnlist{margin:6px 0 10px;padding-left:20px;font-size:13px;line-height:1.85;color:#7a5b44}
+  .warnalt{font-size:12.5px;color:#7a5b44;margin:6px 0 6px}
 
   footer{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:12.5px;
     display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
@@ -115,12 +121,12 @@
       </h1>
       <p class="lede" data-i18n="lede">好看、透明、可还原的 macOS 清理工具。用矩形看懂磁盘、用内容哈希找出重复文件，清理一律先进废纸篓。</p>
       <div class="cta">
-        <a class="btn" href="downloads/LeleleCleaner-1.0.dmg" id="dl">
+        <a class="btn" href="downloads/LeleleCleaner-1.1.dmg" id="dl">
           <span>⬇</span><span data-i18n="download">下载 DMG</span>
         </a>
         <a class="btn ghost" href="https://github.com/LelelelingStudio/lelele-cleaner" target="_blank" rel="noopener" data-i18n="viewSource">查看源码</a>
       </div>
-      <div class="meta" data-i18n="meta">版本 1.0 · 3.6 MB · 支持 macOS 14 及以上（Apple Silicon / Intel）</div>
+      <div class="meta" data-i18n="meta">版本 1.1 · 5.1 MB · 支持 macOS 14 及以上（Apple Silicon / Intel）</div>
     </div>
     <div class="shots">
       <div class="card-shot">
@@ -139,21 +145,33 @@
       <div class="card"><div class="ico">◔</div><h3 data-i18n="f3t">进程与内存</h3><p data-i18n="f3d">扫描可随时取消，本应用占用与内存 Top 12 一目了然，扫描时不会被系统挂起。</p></div>
       <div class="card"><div class="ico">⌘</div><h3 data-i18n="f4t">命令行 lclean</h3><p data-i18n="f4d">随 App 自带：scan / tree / dupes / big / types / clean --dry-run，与界面共用同一套引擎。</p></div>
       <div class="card"><div class="ico">◫</div><h3 data-i18n="f5t">可还原清理</h3><p data-i18n="f5d">所有清理先移入「废纸篓/豆包清理的东西」，随时能找回；风险分三级，默认只勾安全项。</p></div>
+      <div class="card"><div class="ico">⚙</div><h3 data-i18n="f7t">系统设置页</h3><p data-i18n="f7d">机型、芯片、内存、序列号、磁盘型号、电池与运行时长一次看全，12 个系统设置面板一键直达。</p></div>
+      <div class="card"><div class="ico">⤓</div><h3 data-i18n="f8t">应用内升级</h3><p data-i18n="f8d">左下角出现「可以升级」就能一键下载、替换并重启；检查走 GitHub Releases，不需要服务器。</p></div>
+      <div class="card"><div class="ico">⧉</div><h3 data-i18n="f9t">分类筛选</h3><p data-i18n="f9d">按风险等级或大小段筛选（如 100–500 MB），也能自定义区间，然后一键全选这批结果。</p></div>
       <div class="card"><div class="ico">文</div><h3 data-i18n="f6t">中英双语</h3><p data-i18n="f6d">默认跟随系统语言，非中文回退英文；关于页可手动切换，引导文案同步。</p></div>
     </div>
   </section>
 
   <section id="install">
     <h2 data-i18n="installTitle">安装</h2>
-    <p class="sub" data-i18n="installSub">拖进「应用程序」即可。首次打开若被 Gatekeeper 拦下，用下面任一方法。</p>
+    <p class="sub" data-i18n="installSub">拖进「应用程序」即可。第一次打开几乎一定会被 Gatekeeper 拦一下，下面是正确解法。</p>
     <div class="install">
       <ol>
         <li data-i18n="s1">下载并打开 DMG，把左边的 App 拖到右边的「应用程序」。</li>
-        <li><b data-i18n="s2a">方法一：</b><span data-i18n="s2b">在「应用程序」里右键点 App → 打开 → 再点「打开」。</span></li>
-        <li><b data-i18n="s3a">方法二：</b><span data-i18n="s3b">在终端里执行（一次即可）：</span></li>
+        <li><b data-i18n="s2a">正常打开：</b><span data-i18n="s2b">在「应用程序」里右键点 App → 打开 → 再点「打开」。</span></li>
       </ol>
-      <pre>xattr -dr com.apple.quarantine "/Applications/了了了清理工具.app"</pre>
-      <div class="note" data-i18n="note">应用为本地 ad-hoc 签名，不含任何联网组件。若仍被拦，请在「系统设置 → 隐私与安全性」里选择「仍要打开」。</div>
+      <div class="warnbox">
+        <div class="warnhead" data-i18n="warnHead">⚠️ 提示「应用已损坏，无法打开」或「移到废纸篓」？它没有坏</div>
+        <p data-i18n="warnBody">这是 macOS 给「从网上下载、未经过 Apple 公证」的 App 打的隔离标记（quarantine），不是文件损坏。点「取消」，然后：</p>
+        <ol class="warnlist">
+          <li data-i18n="warn1">打开「系统设置」→「隐私与安全性」，往下滚到「安全性」。</li>
+          <li data-i18n="warn2">在看到「了了了清理工具」被阻止的提示下面，点「仍要打开」。</li>
+          <li data-i18n="warn3">再回到「应用程序」双击 App，弹窗里点「打开」。之后就不会再拦了。</li>
+        </ol>
+        <p class="warnalt" data-i18n="warnAlt">也可以用终端一次性解决（推荐）：</p>
+        <pre>xattr -dr com.apple.quarantine "/Applications/了了了清理工具.app"</pre>
+      </div>
+      <div class="note" data-i18n="note">App 为本地 ad-hoc 签名，不含任何联网组件（只有「检查更新」会访问 GitHub Releases）。</div>
     </div>
   </section>
 
@@ -183,7 +201,7 @@ const I18N = {
     lede: "A tidy, transparent, reversible macOS cleaner. See your disk as rectangles, find duplicates by content hash, and send everything to the Trash first.",
     download: "Download DMG",
     viewSource: "View source",
-    meta: "Version 1.0 · 3.6 MB · macOS 14+ (Apple Silicon / Intel)",
+    meta: "Version 1.1 · 5.1 MB · macOS 14+ (Apple Silicon / Intel)",
     featTitle: "More than a one-click cleaner",
     featSub: "Every number is computed on your Mac — no account, no upload, no telemetry.",
     f1t: "Storage map", f1d: "Your whole disk as nested rectangles — area equals size. Click to drill in, depth 1–8; right-click for Finder.",
@@ -198,6 +216,18 @@ const I18N = {
     s3a: "Method 2: ", s3b: "Run this once in Terminal:",
     note: "The app is ad-hoc signed and contains no networking code. If it is still blocked, choose “Open Anyway” in System Settings → Privacy & Security.",
     cliTitle: "Also in your terminal", cliSub: "lclean ships inside the app — install it to ~/bin from the Terminal page.",
+    f7t: "System page", f7d: "Model, chip, memory, serial, disk, battery and uptime at a glance, plus 12 one-click shortcuts to Settings panes.",
+    f8t: "In-app update", f8d: "When “Upgrade available” shows up, download, replace and restart in one go — checks GitHub Releases, no server needed.",
+    f9t: "Smart filters", f9d: "Filter by risk level or size band (say 100–500 MB), or a custom range, then select the whole batch at once.",
+    installSub: "Drag it into Applications. The first launch will almost certainly be blocked by Gatekeeper — here is the right way through.",
+    s2a: "Normal open: ", s2b: "Right-click the app in Applications → Open → Open again.",
+    warnHead: "“App is damaged and can’t be opened” or “Move to Trash”? It is not damaged",
+    warnBody: "macOS flags downloaded apps that were not notarized by Apple with a quarantine attribute. Hit Cancel, then:",
+    warn1: "Open System Settings → Privacy & Security and scroll down to Security.",
+    warn2: "Right under the blocked app notice, click “Open Anyway”.",
+    warn3: "Double-click the app in Applications again and confirm Open. It won't ask again.",
+    warnAlt: "Or fix it once from Terminal (recommended):",
+    note: "The app is ad-hoc signed with no networking code except the update check against GitHub Releases.",
   }
 };
 
