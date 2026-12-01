@@ -140,6 +140,24 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.4.4", minor:"1.4", date:"2026-12-01", size:"5.6 MB",
+  zh:`<h3>更新器改成「读清单」</h3>
+  <p>以前更新只能死认 GitHub Release 里的那一个附件。现在会先读网站上的 <code>update.json</code>：里面写着这一版有哪几个安装包、各自的架构、大小和最低系统要求。以后要发三个包（Apple 芯片 / Intel / Universal），不用改 App 一行代码。</p>
+  <h3>它知道你在用什么电脑</h3>
+  <p>弹窗顶部会写明这台机器是什么：芯片型号、macOS 版本，跑在 Rosetta 里也会标出来。然后自动挑那个「装了最合适」的包并标上推荐：同架构优先，其次 Universal；系统版本不够的包会直接标出「需要 macOS xx」并且点不了，不会让你装完发现打不开。</p>
+  <h3>一个弹窗，多个下载选项</h3>
+  <p>同时有好几个包时，弹窗里会列成单选，默认勾好推荐的那个；想给另一台机器下也可以手动改选。只有一个包时就只写一行，不啰嗦。安装按钮上直接标出体积。</p>
+  <h3>装完就是新版，不留尾巴</h3>
+  <p>更新仍然是原地替换 <code>/Applications</code> 里的同一个 App：先复制到同目录的临时名、签好名、去掉隔离，再让旧版进废纸篓、新副本落回原路径，Dock 和启动台的固定项都不会失效。装完立刻关掉自己再拉起新版，旧窗口不会留在屏幕上；顺带清掉同 bundle id 的多余副本，启动台里不会再出现第二个一模一样的图标。</p>`,
+  en:`<h3>The updater now reads a manifest</h3>
+  <p>It used to grab the single asset attached to the GitHub release. Now it reads <code>update.json</code> from the site, which declares every build for the release, its architecture, size and minimum macOS. Shipping three builds later needs no app code change.</p>
+  <h3>It knows what Mac this is</h3>
+  <p>The dialog shows the chip, the macOS version and whether the app runs under Rosetta, then picks the most suitable build and marks it recommended: same architecture first, then Universal. Builds that need a newer macOS say so and cannot be selected.</p>
+  <h3>Several downloads, one dialog</h3>
+  <p>When more than one build exists they are listed as radio options with the recommendation preselected, and you can switch if you are downloading for another machine. A single build takes one line. The install button carries the size.</p>
+  <h3>Updated really means updated</h3>
+  <p>Updates still replace the app in place: copy to a staged name, sign it, clear quarantine, trash the old one, move the new copy back to the same path. Dock and Launchpad pins survive. The old process quits before the new one starts, and stray copies with the same bundle id are collected.</p>`},
+{
   v:"1.4.3", minor:"1.4", date:"2026-12-01", size:"5.6 MB",
   zh:`<h3>扫描再快一截</h3>
   <p>体积表改成一件事只做一次：顶层子目录用 getattrlistbulk 一次列完，缓存体积直接回传给界面；残留和缓存的体积改成最多 8 路并行统计。<code>lclean scan</code> 从 30.9 秒降到 2.5 秒。</p>

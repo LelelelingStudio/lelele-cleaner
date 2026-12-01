@@ -1,0 +1,14 @@
+{
+ "latest": "1.4.4",
+ "minOS": "14.0",
+ "note": "arch: universal / arm64 / x86_64；相对 url 按站点根解析；同架构优先，其次 universal",
+ "builds": [
+  {
+   "arch": "arm64",
+   "name": "LeleleCleaner-1.4.4.dmg",
+   "url": "downloads/LeleleCleaner-1.4.4.dmg",
+   "size": 5904150,
+   "minOS": "14.0"
+  }
+ ]
+}
