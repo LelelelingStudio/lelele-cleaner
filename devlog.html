@@ -140,6 +140,15 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.5.9", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
+  zh:`<h3>命令行也能看中文说明了</h3>
+  <p>App 里带的 <code>lclean</code> 之前只有英文帮助，而且没有单独的帮助命令。这一版补上 <code>lclean usewhat</code>：默认跟系统 <code>LANG</code> 走，中文系统出中文、英文系统出英文，也可以用 <code>--lang zh</code> / <code>--lang en</code> 强制切换。</p>
+  <p>帮助里也补齐了 <code>--min</code>、<code>-d</code> 这些参数的具体含义，并写明「删除一律进废纸篓、可以还原」这条口径。</p>`,
+  en:`<h3>The command line speaks both languages now</h3>
+  <p>The bundled <code>lclean</code> used to have English-only help and no dedicated help command. This release adds <code>lclean usewhat</code>: it follows <code>LANG</code> by default, and <code>--lang zh</code> / <code>--lang en</code> forces a language.</p>
+  <p>The help text now also documents <code>--min</code> and <code>-d</code>, and states the rule that everything removed goes to the Trash and can be restored.</p>`
+},
+{
   v:"1.5.8", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
   zh:`<h3>崩了，至少留下证据</h3>
   <p>之前 App 崩掉就是「闪一下没了」，除了「它挂了」什么线索都没有，只能靠猜。现在启动时挂两个钩子：Objective-C 的未捕获异常，和 SIGABRT / SIGSEGV / SIGBUS / SIGILL / SIGFPE / SIGTRAP 这几个致命信号。崩溃发生时把时间、异常名、原因、调用栈写进 <code>~/Library/Logs/LeleleCleaner/crash.log</code>。</p>

@@ -1,7 +1,13 @@
 {
-  "updated": "1.5.8",
+  "updated": "1.5.9",
   "note": "一条功能一个 id。同一个 id 出现多次时，App 只取版本最高的那一条；最新一条带 removed:true 就不显示（等于这个功能被撤掉了）。App 更新弹窗列的是「当前版本 < 版本 <= 最新版本」之间的功能。",
   "items": [
+    {
+      "id": "v159-cli-usewhat",
+      "v": "1.5.9",
+      "zh": "内置命令行 lclean 与 Linux 版对齐：新增 usewhat 帮助命令，帮助文本中英双语，--lang zh|en 可强制切换",
+      "en": "The bundled lclean CLI now matches the Linux build: new usewhat command, bilingual help text, and --lang zh|en to force a language"
+    },
     {
       "id": "v158-crashlog",
       "v": "1.5.8",
