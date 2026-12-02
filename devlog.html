@@ -140,6 +140,27 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.5.4", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
+  zh:`<h3>越用越卡，根找到了</h3>
+  <p>1.5.3 有个真问题：首页的「按文件夹看占用」每被调一次就 <code>du</code> 整个家目录。界面每重建一次就多跑一遍，老机器上一次要一分钟，越用越厚，最后把机器拖到 load 100 以上。</p>
+  <p>现在同一时间只允许一个扫描在跑，结果缓存 15 分钟。你正常用，几分钟内不会再触发第二轮。</p>
+  <h3>更新之后的幽灵</h3>
+  <p>以前是「应用还开着，就把自己换掉了」——运行中的 App 属于一个已经不存在的路径，于是 Dock 图标消失、旧窗口点红叉也关不掉。现在改成先退出、后替换：旧版进废纸篓，新副本归位，重新登记，再拉起。</p>
+  <h3>两处并发</h3>
+  <p>存储地图的进度、卸载残留的列表，原来都是后台线程直接往界面正在读的数组里写。改成回主线程写，不再闪也不再偶尔崩。</p>
+  <h3>还没解决的</h3>
+  <p>权限（全盘访问、辅助功能）每次更新后要重新授权，根因是 ad-hoc 签名每次都变，系统认成另一个 App。下一版换固定签名身份就解决。</p>`,
+  en:`<h3>The slowdown, root cause found</h3>
+  <p>1.5.3 ran <code>du</code> across your entire home folder every time the storage breakdown refreshed — and it refreshed on every view rebuild. On older Macs each pass takes a minute, so they stacked up until the machine was at load 100+.</p>
+  <p>Now only one scan runs at a time and the result is cached for 15 minutes.</p>
+  <h3>The post-update ghost</h3>
+  <p>The app used to replace its own bundle while still running, leaving the running process attached to a path that no longer existed: Dock icon gone, the old window impossible to close. Updates now quit first, then swap.</p>
+  <h3>Two races</h3>
+  <p>Storage-map progress and the uninstall residue list were written from a background thread into arrays the UI was reading. They now hop to the main thread.</p>
+  <h3>Still open</h3>
+  <p>Permissions reset after every update because ad-hoc signing changes the app identity each build. A stable signing identity in the next version fixes it.</p>`
+},
+{
   v:"1.5.3", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
   zh:`<h3>认 LSFP 了</h3>
   <p>工作室自研的 .lsfp 图片格式正式接进来：解码是逐字节对着参考实现写的，同一张图解出来的像素和网页版一模一样。截图也能直接存成 .lsfp，体积比 PNG 小一半上下。</p>
