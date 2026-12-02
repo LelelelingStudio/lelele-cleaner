@@ -579,7 +579,7 @@ function render(i){
     <h2>Lelele Cleaner ${d.v}</h2>
     ${lang === "zh" ? d.zh : d.en}
     <div class="actions">
-      <a class="dl" href="${downloadURL(d)}" ${hosted ? "download" : 'target="_blank" rel="noopener"'}>⬇ ${T("download")} ${d.v} <small>${d.size} · macOS 14+</small></a>
+      <a class="dl" href="${downloadURL(d)}" ${hosted ? "download" : 'target="_blank" rel="noopener"'}>⬇ ${T("download")} ${d.v} <small>${d.size} · macOS 12+</small></a>
       <a class="dl ghost" href="${releaseURL(d)}" target="_blank" rel="noopener">↗ ${T("release")}</a>
     </div>
     <div class="note">${T("quaran")}<br><code>xattr -dr com.apple.quarantine "/Applications/LeleleCleaner.app"</code></div>
