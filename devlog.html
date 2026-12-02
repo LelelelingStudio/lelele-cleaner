@@ -140,6 +140,15 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.5.10", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
+  zh:`<h3>每个大目录都说一句人话</h3>
+  <p>以前列表只告诉你「这个文件夹 3.2 GB」，删不删全靠猜。这一版在每一项下面加一行解释：它是什么、删了会怎样、能不能自己长回来。</p>
+  <p>规则全在本地按路径匹配，不联网也不调模型，所以瞬间出结果。比如 <code>node_modules</code> 会写「每个项目各自装一份依赖，项目之间不共用」，<code>DerivedData</code> 会写「只影响下一次编译速度」，照片图库则会明确标出「这是你的原始数据，别删」。</p>`,
+  en:`<h3>Every big folder gets a plain-language line</h3>
+  <p>The list used to say "this folder is 3.2 GB" and leave you guessing. Each row now carries one line: what it is, what happens if it goes, and whether it comes back on its own.</p>
+  <p>The rules are matched locally by path — no network, no model — so it is instant. <code>node_modules</code> explains that every project keeps its own copy, <code>DerivedData</code> that only the next build gets slower, and the Photos library is flagged as your original data.</p>`
+},
+{
   v:"1.5.9", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
   zh:`<h3>命令行也能看中文说明了</h3>
   <p>App 里带的 <code>lclean</code> 之前只有英文帮助，而且没有单独的帮助命令。这一版补上 <code>lclean usewhat</code>：默认跟系统 <code>LANG</code> 走，中文系统出中文、英文系统出英文，也可以用 <code>--lang zh</code> / <code>--lang en</code> 强制切换。</p>

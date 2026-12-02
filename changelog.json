@@ -1,7 +1,13 @@
 {
-  "updated": "1.5.9",
+  "updated": "1.5.10",
   "note": "一条功能一个 id。同一个 id 出现多次时，App 只取版本最高的那一条；最新一条带 removed:true 就不显示（等于这个功能被撤掉了）。App 更新弹窗列的是「当前版本 < 版本 <= 最新版本」之间的功能。",
   "items": [
+    {
+      "id": "v1510-why-big",
+      "v": "1.5.10",
+      "zh": "每个大目录多一行「为什么它这么大」的解释：node_modules 为什么要每项目一份、DerivedData 删了会怎样、哪些是你的原始数据别乱删",
+      "en": "Every large folder now carries a one-line explanation: why node_modules is per-project, what happens when DerivedData goes, and which folders hold your original data"
+    },
     {
       "id": "v159-cli-usewhat",
       "v": "1.5.9",
