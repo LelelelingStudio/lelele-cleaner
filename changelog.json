@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-01",
+  "updated": "1.5.3",
   "note": "一条功能一个 id。同一个 id 出现多次时，App 只取版本最高的那一条；最新一条带 removed:true 就不显示（等于这个功能被撤掉了）。App 更新弹窗列的是「当前版本 < 版本 <= 最新版本」之间的功能。",
   "items": [
     {
@@ -325,6 +325,42 @@
       "v": "1.5.2",
       "zh": "残留扫描改成一次 du 批量测体积 + 只读 Info.plist 建索引，十几秒出结果",
       "en": "Leftover scan now batches sizes with one du and indexes apps from Info.plist, finishing in seconds"
+    },
+    {
+      "id": "v153-lsfp",
+      "v": "1.5.3",
+      "zh": "新增 LSFP 编解码：能读也能写工作室自研的 .lsfp 图片",
+      "en": "Added LSFP codec: read and write the studio's .lsfp images"
+    },
+    {
+      "id": "v153-viewer",
+      "v": "1.5.3",
+      "zh": "新增 LSFP 内置查看器：双击 .lsfp 直接看，← → 翻图、适应窗口、导出 PNG",
+      "en": "New built-in LSFP viewer: double-click to open, arrow keys to browse, fit-to-window, export PNG"
+    },
+    {
+      "id": "v153-utype",
+      "v": "1.5.3",
+      "zh": "系统认识 .lsfp 这个后缀了，双击 / 拖到图标都能打开",
+      "en": ".lsfp is now a registered file type: double-click or drag onto the icon works"
+    },
+    {
+      "id": "v153-settings",
+      "v": "1.5.3",
+      "zh": "修复启动时多出来的空白「Settings」窗口",
+      "en": "Fixed the stray blank Settings window appearing at launch"
+    },
+    {
+      "id": "v153-schemebug",
+      "v": "1.5.3",
+      "zh": "修复版",
+      "en": "stability fix"
+    },
+    {
+      "id": "v153-statusfix",
+      "v": "1.5.3",
+      "zh": "修复窗口尺寸校正逻辑会误改其它窗口、并导致状态栏窗口不断堆积的问题",
+      "en": "Fixed window pinning that resized foreign windows and stacked status-bar windows"
     }
   ]
 }

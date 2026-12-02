@@ -140,6 +140,23 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.5.3", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
+  zh:`<h3>认 LSFP 了</h3>
+  <p>工作室自研的 .lsfp 图片格式正式接进来：解码是逐字节对着参考实现写的，同一张图解出来的像素和网页版一模一样。截图也能直接存成 .lsfp，体积比 PNG 小一半上下。</p>
+  <p>双击 .lsfp 会用自己的查看器打开：← → 翻同目录的图，0 适应窗口，+ - 缩放，⌘S 导出 PNG。系统现在也认识这个后缀，拖到图标上一样能开。</p>
+  <h3>两个窗口的毛病</h3>
+  <p>之前启动会多出一个空白窗口，标题写着 Settings，关不掉也看不懂。根因是 macOS 把 SwiftUI 的设置窗口从上次会话恢复了出来，而我们的「校正窗口尺寸」逻辑把它一起放大到 1100×750 摆到脸上，顺带把状态栏窗口越建越多。现在只校正自己的窗口，恢复出来的空窗口会立刻被关掉。</p>
+  <h3>关于访达空格预览</h3>
+  <p>QuickLook 扩展已经写进去了，但系统这版没接受它（签名是 ad-hoc，插件被判定不可加载）。所以这版不承诺空格预览，等签名或加载路径解决再放出来。</p>`,
+  en:`<h3>LSFP support</h3>
+  <p>The studio's own .lsfp image format is now supported in-app. The decoder was written byte-for-byte against the reference implementation, and decodes to pixel-identical output.</p>
+  <p>Double-click a .lsfp to open it in our viewer: arrow keys to browse, 0 to fit, +/- to zoom, Cmd-S to export PNG.</p>
+  <h3>The phantom window</h3>
+  <p>Fixed a blank "Settings" window that appeared at launch, caused by window restoration plus our own size-pinning pass resizing every window it could find.</p>
+  <h3>Finder preview</h3>
+  <p>The QuickLook extension is included but the system refuses to load it under ad-hoc signing, so space-bar preview is not claimed in this build.</p>`
+},
+{
   v:"1.5.2", minor:"1.5", date:"2026-12-01", size:"7.5 MB",
   zh:`<h3>卸载残留，按 App 归组</h3>
   <p>工具页多了「卸载残留」。它不再一条条列路径，而是先认出这堆东西属于哪个 App：容器、偏好、缓存、日志、保存的窗口状态、WebKit 数据、启动项，全部并成一组，一共占多少一眼就能看到。</p>
