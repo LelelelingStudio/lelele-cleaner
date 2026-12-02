@@ -140,6 +140,19 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.5.6", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
+  zh:`<h3>英文界面里不该有中文</h3>
+  <p>之前切到 English，列表里还是会出现「剪映缓存，需先退出剪映」「编译产物，可重新生成」这种中文说明——因为这些话是写死在代码里的，没走双语表。</p>
+  <p>这一版把 22 处全部搬进双语表：13 条缓存说明、卸载残留里的「系统」分组、废纸篓子目录名、快清面板的条目名、查看器读不出图时的提示。剩下的中文只有三处，都是"本来就该是中文"的：品牌名「了了了岭工作室」、语言选择器上的「中文」按钮、以及系统文件夹的中文名映射表。</p>
+  <h3>顺手</h3>
+  <p>内置的 <code>lclean</code> 命令行现在也一起签名了。上次只签了 .appex，导致深度校验一直报 "code object is not signed at all"，这回按「先签嵌套、再签外层」的顺序补齐。</p>`,
+  en:`<h3>No Chinese in the English UI</h3>
+  <p>Switching to English still left Chinese descriptions in the list ("CapCut cache — quit CapCut first", "Xcode build artefacts…") because those strings were hard-coded instead of going through the bilingual table.</p>
+  <p>All 22 of them moved into the table: 13 cache notes, the "System" group label in uninstall leftovers, the Trash subfolder name, quick-clean item names, and the viewer's error label. The only Chinese left is intentional: the studio's brand name, the "中文" button in the language picker, and the system-folder name map.</p>
+  <h3>Also</h3>
+  <p>The bundled <code>lclean</code> CLI is now signed too. Last build only signed the .appex, so deep verification kept failing with "code object is not signed at all".</p>`
+},
+{
   v:"1.5.5", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
   zh:`<h3>不再反复授权</h3>
   <p>你可能已经发现：以前每更新一次，「完全磁盘访问」「辅助功能」就要重新给一次。原因是这个 App 用的是 ad-hoc 签名，签名的"身份"其实是二进制文件的哈希，重编一次哈希就变，系统就认为换了个 App。</p>

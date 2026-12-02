@@ -3,7 +3,7 @@
 好看、透明、可还原的 macOS 清理工具，来自 **了了了岭工作室 (Leleleling Studio)**。
 
 > 下载页：https://cleaner.leleleling.site/
-> 直接下载：`downloads/LeleleCleaner-1.5.5.dmg`（约 7.7 MB，macOS 12+）
+> 直接下载：`downloads/LeleleCleaner-1.5.6.dmg`（约 7.7 MB，macOS 12+）
 
 ![icon](assets/icon-256.png)
 
