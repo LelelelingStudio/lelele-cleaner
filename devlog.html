@@ -140,6 +140,17 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.5.8", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
+  zh:`<h3>崩了，至少留下证据</h3>
+  <p>之前 App 崩掉就是「闪一下没了」，除了「它挂了」什么线索都没有，只能靠猜。现在启动时挂两个钩子：Objective-C 的未捕获异常，和 SIGABRT / SIGSEGV / SIGBUS / SIGILL / SIGFPE / SIGTRAP 这几个致命信号。崩溃发生时把时间、异常名、原因、调用栈写进 <code>~/Library/Logs/LeleleCleaner/crash.log</code>。</p>
+  <p>信号处理器里不能分配内存、不能调 Swift 运行时，所以日志文件句柄是启动时就打开的，写的时候只调 <code>write(2)</code> 和 <code>backtrace_symbols_fd</code> —— 这样才不会「为了记崩溃反而又崩一次」。</p>
+  <p>关于页底部多了一个「打开日志文件夹」，崩过之后把那个文件发我，就能定位到具体哪一行。</p>`,
+  en:`<h3>If it crashes, at least leave evidence</h3>
+  <p>Before, a crash was a blink and it was gone — no information except "it died". The app now installs two hooks at launch: uncaught Objective-C exceptions, and the fatal signals SIGABRT / SIGSEGV / SIGBUS / SIGILL / SIGFPE / SIGTRAP. On a crash it writes the time, exception name, reason and backtrace to <code>~/Library/Logs/LeleleCleaner/crash.log</code>.</p>
+  <p>Signal handlers may not allocate memory or call the Swift runtime, so the log fd is opened at launch and the handler only calls <code>write(2)</code> and <code>backtrace_symbols_fd</code> — otherwise recording the crash could crash again.</p>
+  <p>About now has an "Open log folder" button. Send me that file after a crash and it points at the exact frame.</p>`
+},
+{
   v:"1.5.7", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
   zh:`<h3>更新不再往「下载」里丢安装包</h3>
   <p>以前每次更新，「下载」里都会多出一个 LeleleCleaner-x.y.z.dmg，堆着没人清。现在安装包下载到 App 自己的目录，装完立即删除，你的文件夹保持干净。</p>

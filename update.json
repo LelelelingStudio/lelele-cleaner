@@ -1,18 +1,18 @@
 {
-  "latest": "1.5.7",
+  "latest": "1.5.8",
   "minOS": "12.0",
   "builds": [
     {
       "arch": "universal",
-      "name": "LeleleCleaner-1.5.7.dmg",
-      "url": "downloads/LeleleCleaner-1.5.7.dmg",
-      "size": 8074058,
+      "name": "LeleleCleaner-1.5.8.dmg",
+      "url": "downloads/LeleleCleaner-1.5.8.dmg",
+      "size": 8080930,
       "minOS": "12.0",
       "title": "通用（Apple 芯片 + Intel）"
     }
   ],
   "recommend": "universal",
-  "name": "LeleleCleaner-1.5.7.dmg",
-  "url": "https://cleaner.leleleling.site/downloads/LeleleCleaner-1.5.7.dmg",
-  "size": 8074058
+  "name": "LeleleCleaner-1.5.8.dmg",
+  "url": "https://cleaner.leleleling.site/downloads/LeleleCleaner-1.5.8.dmg",
+  "size": 8080930
 }
