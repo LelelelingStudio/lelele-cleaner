@@ -140,6 +140,23 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.5.7", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
+  zh:`<h3>更新不再往「下载」里丢安装包</h3>
+  <p>以前每次更新，「下载」里都会多出一个 LeleleCleaner-x.y.z.dmg，堆着没人清。现在安装包下载到 App 自己的目录，装完立即删除，你的文件夹保持干净。</p>
+  <h3>后台准备好，退出就是新版</h3>
+  <p>打开 App 四秒后查一次更新；查到新版本就在后台悄悄下载、展开、签好名，全程不弹窗、不打断你手上的事。等你哪天正常退出，它才在进程退干净之后动手：旧版挪进废纸篓的 Updates 子目录，新版放回原位。下次打开就是新版。</p>
+  <p>替换时用的是同一张签名身份，不再是临时 ad-hoc 签名 —— 这样升级之后，系统权限不会再被重置一次。</p>
+  <h3>新用户不该看到「你多了这些功能」</h3>
+  <p>第一次安装的人本来就没有旧版本，之前更新弹窗却可能列出「本次新增功能」。现在第一次运行会记下版本号，只有真正的升级才做功能对比。</p>`,
+  en:`<h3>No more installers piling up in Downloads</h3>
+  <p>Every update used to leave a LeleleCleaner-x.y.z.dmg in your Downloads folder. The installer now goes to the app's own directory and is deleted right after it is used.</p>
+  <h3>Staged in the background, new version on next launch</h3>
+  <p>Four seconds after launch the app checks once; if there is a new version it downloads, unpacks and signs it quietly — no pop-ups, no interruption. The swap only happens after you quit normally: the old copy goes to the Trash (Updates subfolder) and the new one takes its place. Next time you open it, you are on the new version.</p>
+  <p>The swap re-signs with the same identity instead of an ad-hoc signature, so upgrading no longer resets your permissions.</p>
+  <h3>A first-time install should not claim "here's what you gained"</h3>
+  <p>Someone installing for the first time has no previous version, yet the update sheet could still list new features. The first run now records the version, and only real upgrades compare.</p>`
+},
+{
   v:"1.5.6", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
   zh:`<h3>英文界面里不该有中文</h3>
   <p>之前切到 English，列表里还是会出现「剪映缓存，需先退出剪映」「编译产物，可重新生成」这种中文说明——因为这些话是写死在代码里的，没走双语表。</p>
