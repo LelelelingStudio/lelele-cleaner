@@ -140,6 +140,23 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.5.5", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
+  zh:`<h3>不再反复授权</h3>
+  <p>你可能已经发现：以前每更新一次，「完全磁盘访问」「辅助功能」就要重新给一次。原因是这个 App 用的是 ad-hoc 签名，签名的"身份"其实是二进制文件的哈希，重编一次哈希就变，系统就认为换了个 App。</p>
+  <p>这一版换成固定签名：工作室自己生成的一张证书「Lelele Cleaner」，私钥只存在你这台 Mac 的钥匙串里（lcleaner-signing.keychain-db），不上传、不联网。之后无论更新多少次，系统都认得是同一个 App，权限一次给就好。</p>
+  <h3>关于页写了什么</h3>
+  <p>很多人对"非 Apple 证书"会犯嘀咕，所以我们把话写在明面上：这张证书是什么、为什么这么做、存在哪、你把它删了会怎样。你可以随时在钥匙串里看到它、也能随时删掉——删了只是权限要重新给一次，不影响使用。</p>
+  <h3>顺带修的</h3>
+  <p>签名顺序改对了：以前用 <code>--deep</code> 一把梭，会把内置的 QuickLook 扩展的沙盒声明盖掉，深度校验直接不过。现在扩展单独签、外层再签。</p>`,
+  en:`<h3>No more re-authorising</h3>
+  <p>Every update used to cost you Full Disk Access and Accessibility again. The cause was ad-hoc signing: the "identity" was the binary hash, so every rebuild looked like a different app.</p>
+  <p>This build switches to a stable identity: a certificate the studio generated, "Lelele Cleaner". Its private key lives only in your Mac's keychain (lcleaner-signing.keychain-db) and is never uploaded. Updates no longer reset permissions.</p>
+  <h3>What the About page says</h3>
+  <p>A certificate that isn't Apple's deserves an explanation, so the About page states plainly what it is, why, where it lives, and what happens if you delete it. Delete it and you'll simply be asked again — nothing breaks.</p>
+  <h3>Also fixed</h3>
+  <p>Signing order: <code>--deep</code> was overwriting the bundled QuickLook extension's sandbox entitlement. The extension is now signed on its own, then the outer bundle.</p>`
+},
+{
   v:"1.5.4", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
   zh:`<h3>越用越卡，根找到了</h3>
   <p>1.5.3 有个真问题：首页的「按文件夹看占用」每被调一次就 <code>du</code> 整个家目录。界面每重建一次就多跑一遍，老机器上一次要一分钟，越用越厚，最后把机器拖到 load 100 以上。</p>
