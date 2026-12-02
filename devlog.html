@@ -140,6 +140,18 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.6.0", minor:"1.6", date:"2026-12-02", size:"8.0 MB",
+  zh:`<h3>1.6 是一个转折点：从「删缓存」变成「做判断」</h3>
+  <p>查重以前只比对文件头 64 KB，快是快，但理论上可能把「开头一样、后面不同」的文件判成重复。这一版加了<b>全文件 SHA-256 二次校验</b>：头尾指纹只负责快筛，最终判定以完整哈希为准，伪重复会被剔掉。</p>
+  <p>新增<b>安全护栏</b>：任何按目录名匹配的规则（node_modules、缓存目录）都要先过路径白名单，<code>~/.nvm</code>、<code>~/.pyenv</code>、<code>/opt/homebrew</code>、<code>/lib/node_modules</code> 一律不列出、不删除。这是用一次事故换来的规则。</p>
+  <p>工具箱新增三块：<b>空壳目录</b>（空的文件夹、只剩 .git 的废弃项目）、<b>大文件排行</b>（按类型分组，每个都带一句「为什么大」）、<b>删除记录</b>（每次删除留一行，可回溯到具体路径）。</p>
+  <p>还有<b>垃圾体检</b>：系统缓存、旧 iOS 备份、多个 Xcode 版本、旧模拟器运行时、大日志、长期未用的 App、废纸篓、陈年下载，只检查不代删。</p>`,
+  en:`<h3>1.6 is a turning point: from clearing caches to making judgements</h3>
+  <p>Duplicate detection used to compare only the first 64 KB. Fast, but in theory two files with identical heads and different tails could pass. This release adds <b>full-file SHA-256 verification</b>: the head/tail fingerprint is just a filter, the verdict is the complete hash.</p>
+  <p>New <b>path guard</b>: every rule that matches by folder name now goes through a whitelist, and <code>~/.nvm</code>, <code>~/.pyenv</code>, <code>/opt/homebrew</code>, <code>/lib/node_modules</code> are never listed or removed. That rule came from an actual accident.</p>
+  <p>Three new panels: <b>empty shells</b>, <b>biggest files</b> grouped by type with a one-line reason, and a <b>deletion log</b> that keeps one line per removed path.</p>`,
+},
+{
   v:"1.5.10", minor:"1.5", date:"2026-12-02", size:"7.7 MB",
   zh:`<h3>每个大目录都说一句人话</h3>
   <p>以前列表只告诉你「这个文件夹 3.2 GB」，删不删全靠猜。这一版在每一项下面加一行解释：它是什么、删了会怎样、能不能自己长回来。</p>
