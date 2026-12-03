@@ -140,6 +140,15 @@ const FILES = REL + "/download";
 
 const V = [
 {
+  v:"1.6.1", minor:"1.6", date:"2026-12-03", size:"8.0 MB",
+  zh:`<h3>废纸篓也能单独看了</h3>
+  <p>工具箱多了一个「废纸篓」面板：列出里面的条目、体积和时间，可以勾选还原到桌面，也可以一键清空。清空是真正删除，会先弹确认，并且每条路径都写进删除记录。</p>
+  <p>另外，Spotlight 给文档做语义索引时留下的写前日志（<code>Library/Metadata/CoreSpotlight/DocumentProcessing</code>）现在有了单独条目和一句人话解释：可以删，删后 Spotlight 会重建，重建期间搜索会变慢。</p>`,
+  en:`<h3>The Trash gets its own panel</h3>
+  <p>There is now a Trash panel: it lists items with size and date, lets you restore selected ones to the Desktop, or empty it in one go. Emptying is permanent, asks first, and every path goes into the deletion log.</p>
+  <p>The Spotlight embedding journals under <code>Library/Metadata/CoreSpotlight/DocumentProcessing</code> also get their own entry and a plain-language note: safe to delete, Spotlight rebuilds, search is slower meanwhile.</p>`
+},
+{
   v:"1.6.0", minor:"1.6", date:"2026-12-02", size:"8.0 MB",
   zh:`<h3>1.6 是一个转折点：从「删缓存」变成「做判断」</h3>
   <p>查重以前只比对文件头 64 KB，快是快，但理论上可能把「开头一样、后面不同」的文件判成重复。这一版加了<b>全文件 SHA-256 二次校验</b>：头尾指纹只负责快筛，最终判定以完整哈希为准，伪重复会被剔掉。</p>

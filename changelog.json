@@ -1,7 +1,13 @@
 {
-  "updated": "1.6.0",
+  "updated": "1.6.1",
   "note": "一条功能一个 id。同一个 id 出现多次时，App 只取版本最高的那一条；最新一条带 removed:true 就不显示（等于这个功能被撤掉了）。App 更新弹窗列的是「当前版本 < 版本 <= 最新版本」之间的功能。",
   "items": [
+    {
+      "id": "v161-trash-spotlight",
+      "v": "1.6.1",
+      "zh": "新增废纸篓扫描面板（可还原到桌面、可清空）；Spotlight 语义索引日志单独成项并附解释",
+      "en": "New Trash panel with restore-to-Desktop and empty; Spotlight embedding journals now get their own entry and explanation"
+    },
     {
       "id": "v160-safety-dupes",
       "v": "1.6.0",
