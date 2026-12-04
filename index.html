@@ -155,12 +155,12 @@
       </h1>
       <p class="lede" data-i18n="lede">好看、透明、可还原的 macOS 清理工具。用矩形看懂磁盘、用内容哈希找出重复文件，清理一律先进废纸篓。</p>
       <div class="cta">
-        <a class="btn" href="downloads/LeleleCleaner-1.6.1.dmg" id="dl">
+        <a class="btn" href="downloads/LeleleCleaner-1.6.2.dmg" id="dl">
           <span>⬇</span><span data-i18n="download">下载 DMG</span>
         </a>
         <a class="btn ghost" href="https://github.com/LelelelingStudio/lelele-cleaner" target="_blank" rel="noopener" data-i18n="viewSource">查看源码</a>
       </div>
-      <div class="meta" data-i18n="meta">版本 1.6.1 · 8.0 MB · 支持 macOS 12 及以上（Apple Silicon / Intel）</div>
+      <div class="meta" data-i18n="meta">版本 1.6.2 · 8.1 MB · 支持 macOS 12 及以上（Apple Silicon / Intel）</div>
     </div>
     <div class="shots">
       <div class="card-shot">
@@ -172,13 +172,13 @@
 
   <section id="features">
     <h2 data-i18n="featTitle">不只是“一键清理”</h2>
-    <p class="sub" data-i18n="featSub">所有数字都在本机算出，没有账号、没有上传、没有遥测。</p>
+    <p class="sub" data-i18n="featSub">扫描与统计全在本机完成：不建账号、不上传文件清单、没有第三方统计。联网只有四件事——内置「小了」面板（点了才连，对话会发到 back-xiaole.leleleling.site，并附带磁盘总量与剩余空间）、更新检查（update.json / changelog.json / GitHub API）、点了才跑的网速测试（speed.cloudflare.com）、「小了」不知道城市时按 IP 估位置（ipwho.is）。</p>
     <div class="grid">
       <div class="card"><div class="ico">▦</div><h3 data-i18n="f1t">存储地图</h3><p data-i18n="f1d">整个磁盘画成矩形，面积即占用；点方块钻进去，层级 1–8 可调，右键才跳访达。</p></div>
       <div class="card"><div class="ico">≋</div><h3 data-i18n="f2t">内容查重</h3><p data-i18n="f2d">大小相差 0.5 KB 内也比对头尾 64 KB，名字不同也能抓住；同名项目只在体积一致时提示。</p></div>
       <div class="card"><div class="ico">◔</div><h3 data-i18n="f3t">进程与内存</h3><p data-i18n="f3d">扫描可随时取消，本应用占用与内存 Top 12 一目了然，扫描时不会被系统挂起。</p></div>
       <div class="card"><div class="ico">⌘</div><h3 data-i18n="f4t">命令行 lclean</h3><p data-i18n="f4d">随 App 自带：scan / tree / dupes / big / types / clean --dry-run，与界面共用同一套引擎。</p></div>
-      <div class="card"><div class="ico">◫</div><h3 data-i18n="f5t">可还原清理</h3><p data-i18n="f5d">所有清理先移入「废纸篓/豆包清理的东西」，随时能找回；风险分三级，默认只勾安全项。</p></div>
+      <div class="card"><div class="ico">◫</div><h3 data-i18n="f5t">可还原清理</h3><p data-i18n="f5d">所有清理先移入「废纸篓/deleted by LeleleCleaner」，随时能找回；风险分三级，默认只勾安全项。</p></div>
       <div class="card"><div class="ico">⚙</div><h3 data-i18n="f7t">系统设置页</h3><p data-i18n="f7d">机型、芯片、内存、序列号、磁盘型号、电池与运行时长一次看全，12 个系统设置面板一键直达。</p></div>
       <div class="card"><div class="ico">⤓</div><h3 data-i18n="f8t">应用内升级</h3><p data-i18n="f8d">左下角出现「可以升级」就能一键下载、替换并重启；检查走 GitHub Releases，不需要服务器。</p></div>
       <div class="card"><div class="ico">⧉</div><h3 data-i18n="f9t">分类筛选</h3><p data-i18n="f9d">按风险等级或大小段筛选（如 100–500 MB），也能自定义区间，然后一键全选这批结果。</p></div>
@@ -205,7 +205,7 @@
         <p class="warnalt" data-i18n="warnAlt">也可以用终端一次性解决（推荐）：</p>
         <pre>xattr -dr com.apple.quarantine "/Applications/LeleleCleaner.app"</pre>
       </div>
-      <div class="note" data-i18n="note">App 为本地 ad-hoc 签名，不含任何联网组件（只有「检查更新」会访问 GitHub Releases）。</div>
+      <div class="note" data-i18n="note">App 为 ad-hoc 签名、未公证。联网只有上文的四处，且「小了」面板与网速测试都要你主动点开才连。</div>
     </div>
   </section>
 
@@ -245,7 +245,7 @@ lclean clean --safe --dry-run</pre>
       </div>
       <div class="star-card">
         <svg id="miniChart" viewBox="0 0 420 190" width="100%" height="190" aria-label="stars"></svg>
-        <div class="star-sub" data-i18n="starChartNote">示意曲线按仓库创建以来的星标累积绘制，逐日更新。</div>
+        <div class="star-sub" data-i18n="starChartNote">示意图：曲线按公式生成，用来示意仓库创建以来的星标走势，不是实时数据；实时星数取 GitHub API。</div>
       </div>
     </div>
   </section>
@@ -277,26 +277,26 @@ const I18N = {
     starTitle: "Star History", starSub: "Star count is live from the GitHub API; open the full curve on the right.",
     starLive: "GitHub stars · live", starForks: "Forks", starReleases: "Releases", starLicense: "License",
     starStar: "Star the repo", starFull: "Full curve",
-    starChartNote: "Live cumulative curve since the repo was created, refreshed on each visit.",
-    kicker: "◆ Lelele series · fully offline",
+    starChartNote: "Illustrative only — the curve is formula-generated to suggest the star trend since the repo was created, not live data. The live count comes from the GitHub API.",
+    kicker: "◆ Lelele series · local scanning",
     title: "Lelele Cleaner",
     lede: "A tidy, transparent, reversible macOS cleaner. See your disk as rectangles, find duplicates by content hash, and send everything to the Trash first.",
     download: "Download DMG",
     viewSource: "View source",
-    meta: "Version 1.6.1 · 8.0 MB · macOS 12+ (Apple Silicon / Intel)",
+    meta: "Version 1.6.2 · 8.1 MB · macOS 12+ (Apple Silicon / Intel)",
     featTitle: "More than a one-click cleaner",
-    featSub: "Every number is computed on your Mac — no account, no upload, no telemetry.",
+    featSub: "Scanning and stats run locally: no account, no file lists uploaded, no third-party analytics. Four network calls only — the built-in XiaoLe panel (only when opened; messages go to back-xiaole.leleleling.site together with total/free disk size), update checks (update.json / changelog.json / GitHub API), a speed test you start yourself (speed.cloudflare.com), and IP-based city guessing when XiaoLe has no city (ipwho.is).",
     f1t: "Storage map", f1d: "Your whole disk as nested rectangles — area equals size. Click to drill in, depth 1–8; right-click for Finder.",
     f2t: "Duplicate finder", f2d: "Compares head and tail 64 KB even within 0.5 KB; catches renamed copies. Name matches only appear when sizes agree.",
     f3t: "Processes & memory", f3d: "Cancel any scan, and watch this app plus the top 12 memory users in real time.",
     f4t: "lclean CLI", f4d: "Bundled with the app: scan / tree / dupes / big / types / clean --dry-run, same engine as the UI.",
-    f5t: "Reversible cleanup", f5d: "Everything goes to Trash/豆包清理的东西 first. Three risk levels, only safe items pre-selected.",
+    f5t: "Reversible cleanup", f5d: "Everything goes to Trash/deleted by LeleleCleaner first. Three risk levels, only safe items pre-selected.",
     f6t: "Bilingual", f6d: "Follows your system language, falls back to English; switchable in About, onboarding included.",
     installTitle: "Install", installSub: "Drag it into Applications. If Gatekeeper blocks the first launch, use either method below.",
     s1: "Open the DMG and drag the app into the Applications folder.",
     s2a: "Method 1: ", s2b: "Right-click the app in Applications → Open → Open again.",
     s3a: "Method 2: ", s3b: "Run this once in Terminal:",
-    note: "The app is ad-hoc signed and contains no networking code. If it is still blocked, choose “Open Anyway” in System Settings → Privacy & Security.",
+    note: "Ad-hoc signed, not notarized. The only network calls are the four listed above, and the XiaoLe panel plus speed test connect only when you open them. If it is still blocked, choose “Open Anyway” in System Settings → Privacy & Security.",
     cliTitle: "Also in your terminal", cliSub: "lclean ships inside the app — install it to ~/bin from the Terminal page.",
     f7t: "System page", f7d: "Model, chip, memory, serial, disk, battery and uptime at a glance, plus 12 one-click shortcuts to Settings panes.",
     f8t: "In-app update", f8d: "When “Upgrade available” shows up, download, replace and restart in one go — checks GitHub Releases, no server needed.",
@@ -309,7 +309,7 @@ const I18N = {
     warn2: "Right under the blocked app notice, click “Open Anyway”.",
     warn3: "Double-click the app in Applications again and confirm Open. It won't ask again.",
     warnAlt: "Or fix it once from Terminal (recommended):",
-    note: "The app is ad-hoc signed with no networking code except the update check against GitHub Releases.",
+    note: "Ad-hoc signed, not notarized. Only the four network calls listed above; nothing is uploaded except what XiaoLe needs to answer you.",
   }
 };
 

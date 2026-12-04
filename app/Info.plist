@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Lelele Cleaner</string>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>LSFP Image</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Owner</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>com.leleleling.lsfp</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleExecutable</key>
+	<string>LeleleCleaner</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.leleleling.cleaner</string>
+	<key>CFBundleName</key>
+	<string>Lelele Cleaner</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.6.2</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.leleleling.cleaner</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>lelelecleaner</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleVersion</key>
+	<string>1.6.2</string>
+	<key>LSApplicationCategoryType</key>
+	<string>public.app-category.utilities</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>12.0</string>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>用于「在访达中显示」以及定位文件。/ Used to reveal and locate files in Finder.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>扫描桌面上的大文件和重复文件需要读取该文件夹。/ Reading the Desktop to find large and duplicate files.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>扫描文稿文件夹的大文件和重复文件需要读取该文件夹。/ Reading Documents to find large and duplicate files.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>扫描下载文件夹的大文件和重复文件需要读取该文件夹。/ Reading Downloads to find large and duplicate files.</string>
+	<key>NSHighResolutionCapable</key>
+	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>AGPL-3.0 · 了了了岭工作室 / Leleleling Studio</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>统计相册占用并写回压缩后的图片需要访问照片图库。/ Access the photo library to measure usage and write back compressed images.</string>
+	<key>NSPrincipalClass</key>
+	<string>NSApplication</string>
+	<key>UTImportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+			<key>UTTypeDescription</key>
+			<string>LSFP Image</string>
+			<key>UTTypeIdentifier</key>
+			<string>com.leleleling.lsfp</string>
+			<key>UTTypeTagSpecification</key>
+			<dict>
+				<key>public.filename-extension</key>
+				<array>
+					<string>lsfp</string>
+				</array>
+				<key>public.mime-type</key>
+				<array>
+					<string>image/x-lsfp</string>
+				</array>
+			</dict>
+		</dict>
+	</array>
+</dict>
+</plist>

@@ -1,7 +1,13 @@
 {
-  "updated": "1.6.1",
+  "updated": "1.6.2",
   "note": "一条功能一个 id。同一个 id 出现多次时，App 只取版本最高的那一条；最新一条带 removed:true 就不显示（等于这个功能被撤掉了）。App 更新弹窗列的是「当前版本 < 版本 <= 最新版本」之间的功能。",
   "items": [
+    {
+      "id": "v162-security-review",
+      "v": "1.6.2",
+      "zh": "按第三方评审全面加固：自动更新改为 SHA-256 + Ed25519 双校验（校验失败绝不安装）、去掉管理员删除的 rm -rf 永久删除回退、开启加固运行时、内存面板可搜索进程并可一键释放内存",
+      "en": "Hardened after the third-party review: updates now require SHA-256 + Ed25519 verification (no install on failure), the admin delete path no longer falls back to rm -rf, hardened runtime is on, and the memory panel gains process search plus a free-memory action"
+    },
     {
       "id": "v161-trash-spotlight",
       "v": "1.6.1",

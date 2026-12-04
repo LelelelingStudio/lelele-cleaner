@@ -1,18 +1,22 @@
 {
-  "latest": "1.6.1",
+  "latest": "1.6.2",
   "minOS": "12.0",
   "builds": [
     {
       "arch": "universal",
-      "name": "LeleleCleaner-1.6.1.dmg",
-      "url": "downloads/LeleleCleaner-1.6.1.dmg",
-      "size": 8405470,
+      "name": "LeleleCleaner-1.6.2.dmg",
+      "url": "downloads/LeleleCleaner-1.6.2.dmg",
+      "size": 8440723,
       "minOS": "12.0",
-      "title": "通用（Apple 芯片 + Intel）"
+      "title": "通用（Apple 芯片 + Intel）",
+      "sha256": "f53cb21f00da14e90f299e2c0f92d48a1a47fe2db9412d8197e5236610ad9687",
+      "sig": "6QdvatSUFB9mNnJMlV9xHbkn0K4POznbzIs1VDiVRTjcv+Y0BvHEnJBvYqY305ujX+QyDjHkgnVv7MjJHXPTBg=="
     }
   ],
   "recommend": "universal",
-  "name": "LeleleCleaner-1.6.1.dmg",
-  "url": "https://cleaner.leleleling.site/downloads/LeleleCleaner-1.6.1.dmg",
-  "size": 8405470
+  "name": "LeleleCleaner-1.6.2.dmg",
+  "url": "https://cleaner.leleleling.site/downloads/LeleleCleaner-1.6.2.dmg",
+  "size": 8440723,
+  "sha256": "f53cb21f00da14e90f299e2c0f92d48a1a47fe2db9412d8197e5236610ad9687",
+  "sig": "6QdvatSUFB9mNnJMlV9xHbkn0K4POznbzIs1VDiVRTjcv+Y0BvHEnJBvYqY305ujX+QyDjHkgnVv7MjJHXPTBg=="
 }

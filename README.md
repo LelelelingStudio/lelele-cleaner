@@ -3,7 +3,7 @@
 好看、透明、可还原的 macOS 清理工具，来自 **了了了岭工作室 (Leleleling Studio)**。
 
 > 下载页：https://cleaner.leleleling.site/
-> 直接下载：`downloads/LeleleCleaner-1.6.1.dmg`（约 8.0 MB，macOS 12+）
+> 直接下载：`downloads/LeleleCleaner-1.6.2.dmg`（约 8.0 MB，macOS 12+）
 
 ![icon](assets/icon-256.png)
 
@@ -18,7 +18,13 @@
 - **应用内升级**：左下角「可以升级」→ 下载 DMG → 替换 /Applications → 重启；检查走 GitHub Releases，无需后端。
 - **分类筛选**：按风险等级、大小段（如 100–500 MB）或自定义区间筛选，并可一键选中筛选结果。
 - **中英双语**：默认跟随系统，非中文回退英文；支持手动切换。
-- **完全本地**：无账号、无上传、无遥测；清理先移入 `废纸篓/豆包清理的东西/`。
+- **本机计算**：扫描与统计全在本机，不建账号、不上传文件清单、无第三方统计；清理先移入 `废纸篓/deleted by LeleleCleaner/`。
+- **联网只有四处**（隐私承诺逐条列出）：
+  1. App 内「小了」面板：点了才加载 `cleaner.leleleling.site/xiaole.html`，对话发到 `back-xiaole.leleleling.site`，并附带磁盘总量与剩余空间；
+  2. 更新检查：`update.json`、`changelog.json`、GitHub Releases API，只读版本信息；
+  3. 网速测试：点了才请求 `speed.cloudflare.com/__down`；
+  4. 「小了」在未给城市时按 IP 估位置：`ipwho.is`。
+- **删除快照不可还原**：`tmutil deletelocalsnapshots` 删除的本地快照无法恢复，界面上单独二次确认。
 
 ## 安装
 
