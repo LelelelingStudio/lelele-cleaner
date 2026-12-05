@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")/.."
 
-VERSION="1.6.2"
+VERSION="1.6.3"
 APP="build/LeleleCleaner.app"
 OUT="build/LeleleCleaner-${VERSION}.dmg"
 STAGE="build/dmg/stage"
@@ -20,8 +20,24 @@ cp -R "$APP" "$STAGE/LeleleCleaner.app"
 ln -s /Applications "$STAGE/Applications"
 # 背景图藏进 App 包内，DMG 根目录就只剩「应用 + 应用程序」两样，干净
 cp build/dmg/bg.png "$STAGE/LeleleCleaner.app/Contents/Resources/dmg-bg.png"
-# 背景图是打包时才塞进去的，必须在放进 stage 之后重新签名，否则签名资源不匹配
-codesign --force --deep --sign - "$STAGE/LeleleCleaner.app" >/dev/null 2>&1
+# 背景图是打包时才塞进去的，必须在放进 stage 之后重新签名，否则签名资源不匹配。
+# 1.6.3（安全评审 #2）：不再用 --deep + ad-hoc 一把梭 —— 那样会把 build.sh 的固定身份签名
+# 整个盖掉，换来的只是一个匿名签名。这里按 build.sh 的顺序逐层签，身份保持一致。
+KC="$HOME/Library/Keychains/lcleaner-signing.keychain-db"
+[ -n "${LC_KEYCHAIN_PASS:-}" ] && [ -f "$KC" ] && security unlock-keychain -p "$LC_KEYCHAIN_PASS" "$KC" 2>/dev/null
+SIGN_ID="Lelele Cleaner"
+if security find-identity -p codesigning -v 2>/dev/null | grep -q "$SIGN_ID"; then
+  codesign --force --options runtime --sign "$SIGN_ID" "$STAGE/LeleleCleaner.app/Contents/MacOS/lclean" >/dev/null 2>&1
+  for x in "$STAGE/LeleleCleaner.app"/Contents/PlugIns/*.appex; do
+    [ -e "$x" ] || continue
+    codesign --force --options runtime --sign "$SIGN_ID" --entitlements QuickLook/QuickLook.entitlements "$x" >/dev/null 2>&1
+  done
+  codesign --force --options runtime --sign "$SIGN_ID" "$STAGE/LeleleCleaner.app" >/dev/null 2>&1
+else
+  echo "   （固定身份不可用，回退 ad-hoc）"
+  codesign --force --sign - "$STAGE/LeleleCleaner.app/Contents/MacOS/lclean" >/dev/null 2>&1
+  codesign --force --sign - "$STAGE/LeleleCleaner.app" >/dev/null 2>&1
+fi
 
 hdiutil create -volname "$VOL" -srcfolder "$STAGE" -ov -format UDRW -quiet "$TMP"
 hdiutil attach -readwrite -noverify -noautoopen -quiet "$TMP"

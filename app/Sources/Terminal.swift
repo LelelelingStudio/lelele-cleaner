@@ -161,12 +161,35 @@ struct TerminalView: View {
         do {
             try fm.copyItem(atPath: cliPath, toPath: userBin)
             try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: userBin)
-            addPathToShell()
             installed = true
-            output = t("term.installDone")
+            // 1.6.3（安全评审 #3）：不再静默修改用户的 ~/.zshrc。
+            // 清理工具偷偷改 shell 启动文件属于典型的持久化行为，必须先问过用户。
+            if confirmShellPath() {
+                addPathToShell()
+                output = L.lang == "zh"
+                    ? "已安装到 ~/bin，并把 ~/bin 加进了 PATH（改动的是你的 ~/.zshrc，可随时删掉那两行）"
+                    : "Installed to ~/bin and added ~/bin to PATH (that edits your ~/.zshrc; you can remove those lines anytime)"
+            } else {
+                output = L.lang == "zh"
+                    ? "已安装到 ~/bin。没有改动 ~/.zshrc；想在终端直接敲 lclean 的话，把那行 export PATH 粘进去即可。"
+                    : "Installed to ~/bin. ~/.zshrc was left untouched; paste the export PATH line yourself if you want `lclean` on PATH."
+            }
         } catch {
             output = t("term.fail.install") + error.localizedDescription
         }
+    }
+
+    /// 是否允许把 ~/bin 写进 ~/.zshrc —— 显式征求同意
+    private func confirmShellPath() -> Bool {
+        let alert = NSAlert()
+        alert.alertStyle = .informational
+        alert.messageText = L.lang == "zh" ? "要把 ~/bin 加入 PATH 吗？" : "Add ~/bin to PATH?"
+        alert.informativeText = L.lang == "zh"
+            ? "这会在 ~/.zshrc 末尾追加两行（带 # lelele-cleaner 标记），只影响你自己的终端配置。选「不修改」也能用完整路径调用 lclean。"
+            : "This appends two lines to the end of ~/.zshrc (marked # lelele-cleaner). It only affects your own shell. Choosing \"Don't modify\" still lets you run lclean by full path."
+        alert.addButton(withTitle: L.lang == "zh" ? "加入 PATH" : "Add to PATH")
+        alert.addButton(withTitle: L.lang == "zh" ? "不修改" : "Don't modify")
+        return alert.runModal() == .alertFirstButtonReturn
     }
 
     /// 把 ~/bin 写进 ~/.zshrc（只写一次，带标记）

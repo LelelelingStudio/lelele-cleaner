@@ -40,8 +40,8 @@ echo "==> signing"
 SIGN_ID="Lelele Cleaner"
 # 专用钥匙串不自动锁定，codesign 才拿得到私钥（它只存这张证书，不含别的）
 KC="$HOME/Library/Keychains/lcleaner-signing.keychain-db"
-# 钥匙串密码从环境变量读（LC_KEYCHAIN_PASS），仓库里不留明文
-[ -f "$KC" ] && security unlock-keychain -p "${LC_KEYCHAIN_PASS:-}" "$KC" 2>/dev/null
+# 1.6.3（安全评审）：钥匙串口令不再写死在仓库里，改为读环境变量；未提供时若钥匙串已解锁也能继续。
+[ -n "${LC_KEYCHAIN_PASS:-}" ] && [ -f "$KC" ] && security unlock-keychain -p "$LC_KEYCHAIN_PASS" "$KC" 2>/dev/null
 
 # 1.5.5：嵌套的 .appex 必须自己带 entitlements 单独签，再用「不带 --deep」的方式签外层。
 # 之前用 --deep 一把梭，会把扩展的沙盒 entitlement 盖掉，深度校验直接不过。

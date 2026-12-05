@@ -371,10 +371,11 @@ final class Updater: ObservableObject {
     nonisolated private static func install(dmgAt tmp: URL, version: String,
                                             sha256: String = "", sig: String = "") -> String? {
         // 1.6.2：先校验，再挂载。校验不过不安装、不降级、不绕过。
-        if !sha256.isEmpty || !sig.isEmpty {
-            let chk = UpdateIntegrity.check(file: tmp.path, expectedSHA: sha256, signature: sig)
-            if !chk.ok { return chk.reason }
-        }
+        // 1.6.3（安全评审 #1）：校验改为无条件执行。此前写成 `if !sha256.isEmpty || !sig.isEmpty`，
+        // 等于把「要不要校验」交给清单自己决定——把 update.json 里的 sha256/sig 删掉就整段跳过，
+        // 属于 fail-open。现在缺字段直接拒绝，任何下载都必须过哈希 + 签名两关。
+        let chk = UpdateIntegrity.check(file: tmp.path, expectedSHA: sha256, signature: sig)
+        if !chk.ok { return chk.reason }
         let fm = FileManager.default
         // 1.5.7：不再往 ~/Downloads 里丢安装包，统一放自己的 updates 目录，用完即删
         let updates = fm.homeDirectoryForCurrentUser
@@ -425,13 +426,11 @@ final class Updater: ObservableObject {
             return L.s("update.manualHint")
         }
 
-        // 新副本先自己签好、去掉隔离，避免换上去之后打不开。
-        // 必须用同一个固定签名身份（Lelele Cleaner），否则换上去身份又变，权限照样丢。
-        Shell.run("/usr/bin/xattr", ["-dr", "com.apple.quarantine", staged.path])
-        let ident = Shell.run("/usr/bin/security", ["find-identity", "-p", "codesigning", "-v"])
-            .contains("Lelele Cleaner")
-        Shell.run("/usr/bin/codesign",
-                  ["--force", "--deep", "--sign", ident ? "Lelele Cleaner" : "-", staged.path])
+        // 1.6.3（安全评审 #2）：不再对下载来的 App 重新签名。
+        // 能走到这里说明 DMG 已通过 sha256 + Ed25519 双验（见 install 开头），
+        // 包内 App 是 build.sh 用固定身份签好的；用 --deep 再签一遍既废弃又破坏原签名链。
+        // 隔离属性只对这个「已验签」的副本摘掉，否则换上去会弹「无法验证开发者」。
+        Shell.run("/usr/bin/xattr", ["-d", "com.apple.quarantine", staged.path])
 
         // 换：旧版进废纸篓，新副本落回同一个路径（Dock 固定项、Launchpad 图标都跟着原路径走）
         // 1.5.4：不再「自己替换自己」。运行中的 .app 被换掉会让 Dock 图标变成幽灵、
@@ -533,8 +532,6 @@ final class Updater: ObservableObject {
               fi
             fi
             mv '\(staged)' '\(target.path)'
-            xattr -dr com.apple.quarantine '\(target.path)' 2>/dev/null
-            codesign --force --deep --sign - '\(target.path)' 2>/dev/null
             /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f '\(target.path)' 2>/dev/null
             open -n '\(target.path)'
             """

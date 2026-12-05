@@ -1,7 +1,13 @@
 {
-  "updated": "1.6.2",
+  "updated": "1.6.3",
   "note": "一条功能一个 id。同一个 id 出现多次时，App 只取版本最高的那一条；最新一条带 removed:true 就不显示（等于这个功能被撤掉了）。App 更新弹窗列的是「当前版本 < 版本 <= 最新版本」之间的功能。",
   "items": [
+    {
+      "id": "v163-security-fixes",
+      "v": "1.6.3",
+      "zh": "1.6.3：修补安全评审提出的四条——更新校验改为无条件执行（清单缺 sha256/sig 就拒绝安装）、不再对下载的 App 用 --deep 重签并去隔离、命令行安装不再静默改 ~/.zshrc、管理员删除改为执行 0700 临时脚本且日志走绝对路径；构建脚本里的钥匙串口令移出仓库",
+      "en": "1.6.3: the four security-review fixes — update verification is now unconditional (a manifest without sha256/sig is rejected), downloaded apps are no longer re-signed with --deep, the CLI installer no longer edits ~/.zshrc silently, and the admin delete path runs a 0700 temp script with an absolute log path; the keychain password is out of the build script"
+    },
     {
       "id": "v162-security-review",
       "v": "1.6.2",

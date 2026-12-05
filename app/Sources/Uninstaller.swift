@@ -149,16 +149,26 @@ enum AppUninstaller {
         let ts = ISO8601DateFormatter().string(from: Date()).replacingOccurrences(of: ":", with: "-")
         let dest = "\(home)/.Trash/deleted by LeleleCleaner/\(ts)_\(subfolder)"
         // 1.6.2（评审第 2 条）：移动失败就停手并记录，绝不回退成 root 永久删除。
-        var cmds = ["mkdir -p \(sq(dest))"]
+        // 1.6.3（安全评审 #4）：脚本先落到 0700 的临时文件再执行，不再把整段命令拼进
+        // AppleScript 字符串做二次解析（文件名里的引号、反斜杠、换行都能穿出去）。
+        // 日志改用绝对路径：提权后 $HOME 是 /var/root，原来的 $HOME/... 会写进不存在的目录而丢失。
+        let log = "\(home)/Library/Logs/LeleleCleaner/uninstall-failed.log"
+        var cmds = ["#!/bin/sh", "set -u", "mkdir -p \(sq(dest))", "mkdir -p \(sq((log as NSString).deletingLastPathComponent))"]
         for p in paths {
-            cmds.append("if [ -e \(sq(p)) ]; then if ! mv \(sq(p)) \(sq(dest))/; then echo \(sq(p)) >> \"$HOME/Library/Logs/LeleleCleaner/uninstall-failed.log\"; exit 2; fi; fi")
+            cmds.append("if [ -e \(sq(p)) ]; then mv \(sq(p)) \(sq(dest))/ || { echo \(sq(p)) >> \(sq(log)); exit 2; }; fi")
         }
-        let script = cmds.joined(separator: "; ")
+        let script = cmds.joined(separator: "\n") + "\n"
+        let scriptPath = NSTemporaryDirectory() + "lclean-uninstall-\(getpid()).sh"
+        guard (try? script.write(toFile: scriptPath, atomically: true, encoding: .utf8)) != nil else { return false }
+        try? FileManager.default.setAttributes([.posixPermissions: 0o700], ofItemAtPath: scriptPath)
+        defer { try? FileManager.default.removeItem(atPath: scriptPath) }
+
         var ok = false
         DispatchQueue.main.sync {
             let proc = Process()
             proc.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
-            proc.arguments = ["-e", "do shell script \"\(script.replacingOccurrences(of: "\"", with: "\\\""))\" with administrator privileges"]
+            // 只把「临时脚本路径」交给 AppleScript，用户文件名不再进这一层
+            proc.arguments = ["-e", "do shell script \"/bin/sh \(scriptPath)\" with administrator privileges"]
             proc.standardError = FileHandle.nullDevice
             proc.standardOutput = FileHandle.nullDevice
             do {
