@@ -30,17 +30,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         CrashLog.install()
         migratePrefsIfNeeded()
         // 单实例：重复打开时把已有窗口叫到前面，而不是再起一个球/图标。
-        // 例外：更新重启后的 15 秒内放行（那时旧进程可能还没彻底退干净）
-        let restartAt = UserDefaults.standard.double(forKey: "lc.restartingAt")
-        let justRestarted = restartAt > 0 && Date().timeIntervalSince1970 - restartAt < 15
-        if justRestarted { UserDefaults.standard.removeObject(forKey: "lc.restartingAt") }
-        if !justRestarted, let bid = Bundle.main.bundleIdentifier {
+        // 1.6.4：不再用「15 秒内一律放行」的时间窗口——那等于给连点两次重启、
+        // 或两个新进程同时启动留了后门，最后就是两个窗口。
+        // 现在改成：发现有兄弟进程，先给它 1.2 秒退干净（更新重启时它正在退），
+        // 还活着才认定是真·重复启动，激活它然后自己退出。
+        UserDefaults.standard.removeObject(forKey: "lc.restartingAt")
+        if let bid = Bundle.main.bundleIdentifier {
+            let me = ProcessInfo.processInfo.processIdentifier
             let others = NSRunningApplication.runningApplications(withBundleIdentifier: bid)
-                .filter { $0.processIdentifier != ProcessInfo.processInfo.processIdentifier }
-            if let other = others.first {
-                other.activate(options: [.activateAllWindows])
-                NSApp.terminate(nil)
-                return
+                .filter { $0.processIdentifier != me }
+            if !others.isEmpty {
+                usleep(1_200_000)
+                let still = NSRunningApplication.runningApplications(withBundleIdentifier: bid)
+                    .filter { $0.processIdentifier != me && !$0.isTerminated }
+                if let other = still.first {
+                    other.activate(options: [.activateAllWindows])
+                    NSApp.terminate(nil)
+                    return
+                }
             }
         }
         installCrashLog()

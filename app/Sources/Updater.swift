@@ -144,6 +144,8 @@ final class Updater: ObservableObject {
     @Published var showSheet = false
     /// 1.5.7：后台已经准备好的新版本号（空 = 没有）
     @Published private(set) var stagedVersion = ""
+    /// 1.6.4：重启只允许发生一次。连点两次「重启」会起两个 shell、开两个新实例。
+    private var isRestarting = false
 
     static let repo = "LelelelingStudio/lelele-cleaner"
     static let siteBase = "https://cleaner.leleleling.site/"
@@ -471,14 +473,22 @@ final class Updater: ObservableObject {
         UserDefaults.standard.set("", forKey: "lc.stagedUpdate")
 
         let trashDest = "$HOME/.Trash/deleted by LeleleCleaner/Updates"
+        let exe = dest.path + "/Contents/MacOS/LeleleCleaner"
+        // 1.6.4：与 restart() 同口径——先等进程真的退干净再动文件；
+        // 并且不再 xattr -dr（只去 quarantine 这一个属性，不整棵子树强摘）。
         let script = """
-        sleep 1.2
+        i=0
+        while [ $i -lt 40 ]; do
+          pgrep -f '^\(exe)' >/dev/null 2>&1 || break
+          sleep 0.2
+          i=$((i+1))
+        done
         mkdir -p "\(trashDest)"
         if [ -e '\(dest.path)' ]; then
           mv '\(dest.path)' "\(trashDest)/LeleleCleaner-更新前-$(date +%s).app" || exit 1
         fi
         mv '\(staged)' '\(dest.path)'
-        xattr -dr com.apple.quarantine '\(dest.path)' 2>/dev/null
+        xattr -d com.apple.quarantine '\(dest.path)' 2>/dev/null
         /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f '\(dest.path)' 2>/dev/null
         """
         let p = Process()
@@ -507,8 +517,14 @@ final class Updater: ObservableObject {
 
     /// 重启：先把自己关掉，再由 shell 拉起新版本 —— 跟豆包客户端一样「关掉再打开就是新版」
     func restart() {
+        // 1.6.4：幂等。第二次点击直接忽略，否则会起第二个 shell 脚本、开出第二个窗口。
+        if isRestarting { return }
+        isRestarting = true
+        phase = .installing
+
         let dest = URL(fileURLWithPath: "/Applications/LeleleCleaner.app")
         let target = FileManager.default.fileExists(atPath: dest.path) ? dest : Bundle.main.bundleURL
+        let exe = target.path + "/Contents/MacOS/LeleleCleaner"
 
         // 标记「我正在为更新重启」，新进程看到它就不要再触发单实例保护
         UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: "lc.restartingAt")
@@ -519,11 +535,23 @@ final class Updater: ObservableObject {
         let p = Process()
         p.executableURL = URL(fileURLWithPath: "/bin/sh")
         if !staged.isEmpty, FileManager.default.fileExists(atPath: staged) {
-            // 1.5.4：先退出、后替换。脚本等 1.5 秒让本进程真正退干净，
-            // 再「旧版进废纸篓 → 新副本归位 → 去隔离 → 重新登记 → 拉起」。
+            // 1.5.4：先退出、后替换。
+            // 1.6.4：不再靠「sleep 1.5 猜它退没退」——之前旧进程只要退得慢一点，
+            // 就会变成「bundle 被搬走、界面还留在屏幕上」的幽灵进程。
+            // 现在显式等它真的消失（最多 10 秒），等不到才强杀，再换文件。
             let trashDest = "$HOME/.Trash/deleted by LeleleCleaner/Updates"
             let script = """
-            sleep 1.5
+            i=0
+            while [ $i -lt 50 ]; do
+              pgrep -f '^\(exe)' >/dev/null 2>&1 || break
+              sleep 0.2
+              i=$((i+1))
+            done
+            if pgrep -f '^\(exe)' >/dev/null 2>&1; then
+              pkill -f '^\(exe)' 2>/dev/null
+              sleep 0.8
+            fi
+            sleep 0.3
             mkdir -p "\(trashDest)"
             if [ -d '\(target.path)' ]; then
               if ! mv '\(target.path)' "\(trashDest)/LeleleCleaner-更新前-$(date +%s).app"; then
@@ -533,15 +561,21 @@ final class Updater: ObservableObject {
             fi
             mv '\(staged)' '\(target.path)'
             /System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister -f '\(target.path)' 2>/dev/null
-            open -n '\(target.path)'
+            open '\(target.path)'
             """
             p.arguments = ["-c", script]
         } else {
-            p.arguments = ["-c", "sleep 1.2; /usr/bin/open -n '\(target.path)'"]
+            p.arguments = ["-c", "sleep 0.6; open '\(target.path)'"]
         }
         try? p.run()
 
-        // 立刻关掉所有窗口并退出，旧界面不会留在屏幕上
+        // 立刻关掉所有窗口并退出，旧界面不会留在屏幕上。
+        // 兜底：NSApp.terminate 如果被某个 sheet / 动画卡住，2.5 秒后强制退出，
+        // 保证「关不掉的旧窗口」这类情况不可能发生。
+        Thread.detachNewThread {
+            Thread.sleep(forTimeInterval: 2.5)
+            exit(0)
+        }
         NSApp.terminate(nil)
     }
 

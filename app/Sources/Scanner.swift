@@ -813,7 +813,14 @@ enum Scanner {
         let name = (path as NSString).lastPathComponent
         var target = dest + "/" + name
         if FileManager.default.fileExists(atPath: target) {
-            target = dest + "/\(Int(Date().timeIntervalSince1970))_\(name)"
+            // 1.6.4：原来用「秒级时间戳」拼接，同一秒删两个同名文件会撞在一起，
+            // 后一个直接覆盖前一个（等于静默丢数据）。改成毫秒 + 自增，保证唯一。
+            let ms = Int(Date().timeIntervalSince1970 * 1000)
+            var n = 0
+            repeat {
+                target = dest + "/\(ms)_\(n)_\(name)"
+                n += 1
+            } while FileManager.default.fileExists(atPath: target)
         }
         do {
             try FileManager.default.moveItem(atPath: path, toPath: target)

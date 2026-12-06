@@ -58,10 +58,13 @@ enum AppUninstaller {
     }
 
     private static func norm(_ s: String) -> String {
-        s.lowercased().replacingOccurrences(of: " ", with: "")
+        var t = s.lowercased().replacingOccurrences(of: " ", with: "")
             .replacingOccurrences(of: "-", with: "")
             .replacingOccurrences(of: ".", with: "")
-            .replacingOccurrences(of: "the", with: "")
+        // 1.6.4：只去掉开头的 the（"The Unarchiver" → "unarchiver"）。
+        // 原来是无条件 replace 全文，会把 "Nether" 这类词中间也削掉，造成误匹配。
+        if t.hasPrefix("the"), t.count > 3 { t = String(t.dropFirst(3)) }
+        return t
     }
 
     /// 生成匹配用的键：bundle id、名字、bundle id 末段
@@ -132,7 +135,14 @@ enum AppUninstaller {
                 if token?.isCancelled == true { break }
                 guard hit(e) else { continue }
                 let p = "\(area.path)/\(e)"
-                guard seen.insert(p).inserted else { continue }
+                // 1.6.4：去重键改用「解析符号链接后的真实路径」。
+                // iTerm2 这类 App 会把 ~/.config/iterm2 链到 ~/Library/Application Support/iTerm2，
+                // 之前按字面路径去重，同一个目录会被列出两次（截图里的 8 项其实是 4 项）。
+                let real = URL(fileURLWithPath: p).resolvingSymlinksInPath().path
+                guard seen.insert(real).inserted else { continue }
+                // 1.6.4：残留列表同样是删除候选，必须过一遍安全护栏，
+                // 不能因为「是卸载页扫出来的」就绕过 ProtectedPaths。
+                if ProtectedPaths.isProtected(p) || ProtectedPaths.isProtected(real) { continue }
                 let size = Scanner.sizeOf(p)
                 let r = Residue(path: p, size: size, area: area.label)
                 out.append(r)
@@ -153,10 +163,13 @@ enum AppUninstaller {
         // AppleScript 字符串做二次解析（文件名里的引号、反斜杠、换行都能穿出去）。
         // 日志改用绝对路径：提权后 $HOME 是 /var/root，原来的 $HOME/... 会写进不存在的目录而丢失。
         let log = "\(home)/Library/Logs/LeleleCleaner/uninstall-failed.log"
+        // 1.6.4：提权后 mkdir 出来的目录属主是 root，用户之后在 Finder 里清废纸篓会碰壁。
+        // 建完立刻把属主交还当前用户（root 下用数字 uid 即可）。
         var cmds = ["#!/bin/sh", "set -u", "mkdir -p \(sq(dest))", "mkdir -p \(sq((log as NSString).deletingLastPathComponent))"]
         for p in paths {
             cmds.append("if [ -e \(sq(p)) ]; then mv \(sq(p)) \(sq(dest))/ || { echo \(sq(p)) >> \(sq(log)); exit 2; }; fi")
         }
+        cmds.append("chown -R \(getuid()) \(sq(dest)) 2>/dev/null || true")
         let script = cmds.joined(separator: "\n") + "\n"
         let scriptPath = NSTemporaryDirectory() + "lclean-uninstall-\(getpid()).sh"
         guard (try? script.write(toFile: scriptPath, atomically: true, encoding: .utf8)) != nil else { return false }
@@ -164,7 +177,9 @@ enum AppUninstaller {
         defer { try? FileManager.default.removeItem(atPath: scriptPath) }
 
         var ok = false
-        DispatchQueue.main.sync {
+        // 1.6.4：只在非主线程时同步回主线程弹授权框；万一将来有人在主线程调用，
+        // DispatchQueue.main.sync 会直接死锁，宁可顺序执行也不要卡死 App。
+        let work: () -> Void = {
             let proc = Process()
             proc.executableURL = URL(fileURLWithPath: "/usr/bin/osascript")
             // 只把「临时脚本路径」交给 AppleScript，用户文件名不再进这一层
@@ -177,6 +192,7 @@ enum AppUninstaller {
                 ok = proc.terminationStatus == 0
             } catch { ok = false }
         }
+        if Thread.isMainThread { work() } else { DispatchQueue.main.sync(execute: work) }
         return ok
     }
 
@@ -341,8 +357,13 @@ struct UninstallerPane: View {
                 Button(t("uni.scanAgain")) { startScan(app) }
                     .buttonStyle(.bordered).controlSize(.small)
                 Button(t("uni.selectAll")) {
-                    if selected.count == residues.count { selected = [] }
-                    else { selected = Set(residues.map { $0.path }) }
+                    // 1.6.4：原来用 selected.count == residues.count 判断，
+                    // 一旦列表里出现重复项（Set 只有 4 个唯一路径、数组 8 项）就永远不相等，
+                    // 按钮只能反复「全选」、永远变不回「全不选」，表现出来就是点了没反应。
+                    // 改成直接问「是不是每一项都已选」，与计数无关。
+                    let allSelected = !residues.isEmpty
+                        && residues.allSatisfy { selected.contains($0.path) }
+                    selected = allSelected ? [] : Set(residues.map { $0.path })
                 }
                 .buttonStyle(.bordered).controlSize(.small)
                 .disabled(residues.isEmpty)
@@ -402,22 +423,33 @@ struct UninstallerPane: View {
         Task.detached(priority: .userInitiated) {
             let found = AppUninstaller.residues(of: app, onItem: { r in
                 // 1.5.4：列表是 SwiftUI 正在渲染的状态，必须回主线程改
+                // 1.6.4：这里必须三重保护，否则会出现「同一批数据被加两遍」：
+                //   ① 旧扫描（已被 cancel）排队的回调不能写进新一轮的列表
+                //   ② 同一个路径只能有一条（Set 去不了重，因为 UI 是数组）
+                //   ③ 最终 residues = found 可能先于这些回调执行，靠 ② 兜底
                 DispatchQueue.main.async {
+                    guard !tk.isCancelled, self.token === tk else { return }
+                    guard !residues.contains(where: { $0.path == r.path }) else { return }
                     residues.append(r)
                     selected.insert(r.path)
                 }
             }, onProgress: { p, phase in
                 DispatchQueue.main.async {
+                    guard !tk.isCancelled, self.token === tk else { return }
                     scanProgress = p
                     scanPhase = phase
                 }
             }, token: tk)
             await MainActor.run {
-                if !tk.isCancelled {
-                    residues = found
-                    selected = Set(found.map { $0.path })
+                // 1.6.4：被取消时也要把 scanning 关掉，否则进度条会一直转。
+                // 数据只在「这一轮仍是当前轮」时写入，旧轮次的结果一律丢弃。
+                if self.token === tk {
+                    if !tk.isCancelled {
+                        residues = found
+                        selected = Set(found.map { $0.path })
+                    }
+                    scanning = false
                 }
-                scanning = false
             }
         }
     }
@@ -425,7 +457,9 @@ struct UninstallerPane: View {
     private func performDelete(_ app: AppInfo) {
         token?.cancel()
         deleting = true
-        let picked = residues.filter { selected.contains($0.path) }.map { $0.path }
+        let picked = residues.filter { selected.contains($0.path) }
+            .map { $0.path }
+            .filter { !ProtectedPaths.isProtected($0) }   // 1.6.4：删除前再挡一次
         let paths = [app.path] + picked
         Task.detached(priority: .userInitiated) {
             var okPaths: [String] = []

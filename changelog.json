@@ -1,7 +1,13 @@
 {
-  "updated": "1.6.3",
+  "updated": "1.6.4",
   "note": "一条功能一个 id。同一个 id 出现多次时，App 只取版本最高的那一条；最新一条带 removed:true 就不显示（等于这个功能被撤掉了）。App 更新弹窗列的是「当前版本 < 版本 <= 最新版本」之间的功能。",
   "items": [
+    {
+      "id": "v164-uninstall-fixes",
+      "v": "1.6.4",
+      "zh": "1.6.4：修好卸载页的一批实测问题——残留列表不再重复（同一条被增量回调与最终结果各写一遍、符号链接目录被当成两个）、全选/全不选按钮恢复正常（原来靠数量比较，一旦有重复项就永远只能全选）、取消扫描后进度条不再一直转；更新重启不再留下关不掉的旧窗口，连点两次也不会开出两个窗口；删除同名文件不再互相覆盖",
+      "en": "1.6.4 fixes a batch of real-world issues in the uninstall page: residue lists no longer duplicate (each item was written twice by the incremental callback and the final result, and symlinked folders were counted twice), Select All / Deselect All works again (it compared counts, so any duplicate made it permanently 'select all'), and cancelling a scan no longer leaves the spinner running; update restarts no longer leave an unclosable old window or open two windows if you click twice; deleting same-named files no longer overwrites"
+    },
     {
       "id": "v163-security-fixes",
       "v": "1.6.3",

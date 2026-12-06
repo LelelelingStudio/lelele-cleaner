@@ -3,7 +3,7 @@
 set -e
 cd "$(dirname "$0")/.."
 
-VERSION="1.6.3"
+VERSION="1.6.4"
 APP="build/LeleleCleaner.app"
 OUT="build/LeleleCleaner-${VERSION}.dmg"
 STAGE="build/dmg/stage"
