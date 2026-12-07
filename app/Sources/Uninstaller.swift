@@ -8,6 +8,11 @@ struct Residue: Identifiable, Hashable, Sendable {
     var path: String
     var size: Int64
     var area: String
+    /// 1.6.5：这一条是「缓存/日志」而不是「数据」。
+    /// 缓存删了 App 会重建（只是下次启动慢一点），数据删了就真没了。
+    /// UI 要把这个区别说出来，并且默认不勾缓存——不能把 Chrome 2 GB 的 Cache
+    /// 混在「卸载残留」里一股脑列成要删的东西。
+    var isCache: Bool = false
 }
 
 // MARK: - 卸载扫描器
@@ -86,20 +91,27 @@ enum AppUninstaller {
         var path: String
         /// 目录里的条目逐个匹配；false = 整个路径直接按名字匹配（比如单个 plist）
         var isDir: Bool = true
+        /// 1.6.5：可重建的缓存类目录，列表里要单独标注且默认不勾
+        var isCache: Bool = false
     }
 
     private static func areas() -> [Area] {
         var a: [Area] = []
         let uL = "\(home)/Library"
+        // 1.6.5：标出哪些是缓存（可重建）。Caches / HTTPStorages / WebKit / Saved Application State
+        // 和 Logs 都不影响 App 的账号与设置，删了只是让 App 下次启动重算一遍。
+        let cacheDirs: Set<String> = ["Caches", "HTTPStorages", "WebKit",
+                                      "Saved Application State", "Logs"]
         for d in ["Application Support", "Caches", "Containers", "Group Containers",
                   "Application Scripts", "HTTPStorages", "WebKit", "Saved Application State",
                   "Logs", "LaunchAgents", "Cookies", "Preferences", "Services"] {
-            a.append(Area(label: d, path: "\(uL)/\(d)"))
+            a.append(Area(label: d, path: "\(uL)/\(d)", isCache: cacheDirs.contains(d)))
         }
         let sL = "/Library"
         for d in ["Application Support", "Caches", "Preferences", "LaunchAgents",
                   "LaunchDaemons", "PrivilegedHelperTools", "Logs"] {
-            a.append(Area(label: t("uni.area.system") + " " + d, path: "\(sL)/\(d)"))
+            a.append(Area(label: t("uni.area.system") + " " + d, path: "\(sL)/\(d)",
+                          isCache: d == "Caches" || d == "Logs"))
         }
         a.append(Area(label: ".config", path: "\(home)/.config"))
         return a
@@ -144,7 +156,7 @@ enum AppUninstaller {
                 // 不能因为「是卸载页扫出来的」就绕过 ProtectedPaths。
                 if ProtectedPaths.isProtected(p) || ProtectedPaths.isProtected(real) { continue }
                 let size = Scanner.sizeOf(p)
-                let r = Residue(path: p, size: size, area: area.label)
+                let r = Residue(path: p, size: size, area: area.label, isCache: area.isCache)
                 out.append(r)
                 DispatchQueue.main.async { onItem(r) }
             }
@@ -367,8 +379,15 @@ struct UninstallerPane: View {
                 }
                 .buttonStyle(.bordered).controlSize(.small)
                 .disabled(residues.isEmpty)
-                Text("\(residues.count) \(t("uni.items")) · \(humanSize(residues.reduce(0) { $0 + $1.size }))")
+                // 1.6.5：把「数据」和「缓存」分开报，避免「2 GB 残留」这种误导性总数
+                let cacheItems = residues.filter { $0.isCache }
+                let dataItems = residues.filter { !$0.isCache }
+                Text("\(residues.count) \(t("uni.items")) · \(humanSize(residues.reduce(0) { $0 + $1.size }))"
+                     + (cacheItems.isEmpty ? "" : L.lang == "zh"
+                        ? "（其中缓存 \(humanSize(cacheItems.reduce(0) { $0 + $1.size }))，默认不勾选）"
+                        : " (\(humanSize(cacheItems.reduce(0) { $0 + $1.size })) is cache, not selected by default)"))
                     .font(.system(size: 10)).foregroundStyle(.tertiary)
+                    .help(dataItems.isEmpty ? "" : (L.lang == "zh" ? "数据类残留已默认勾选" : "Data residues are pre-selected"))
                 Spacer()
             }
 
@@ -388,7 +407,15 @@ struct UninstallerPane: View {
                         Text(r.path.replacingOccurrences(of: NSHomeDirectory(), with: "~"))
                             .font(.system(size: 9.5)).foregroundStyle(.secondary).lineLimit(1)
                         Spacer()
-                        Text(r.area).font(.system(size: 8.5)).foregroundStyle(.tertiary)
+                        if r.isCache {
+                            Text(L.lang == "zh" ? "缓存 · \(r.area)" : "cache · \(r.area)")
+                                .font(.system(size: 8.5))
+                                .foregroundStyle(.tertiary)
+                                .padding(.horizontal, 5).padding(.vertical, 1)
+                                .background(Capsule().fill(Color.primary.opacity(0.05)))
+                        } else {
+                            Text(r.area).font(.system(size: 8.5)).foregroundStyle(.tertiary)
+                        }
                         Text(humanSize(r.size)).font(.system(size: 9.5, design: .rounded))
                             .foregroundStyle(.tertiary)
                     }
@@ -431,7 +458,9 @@ struct UninstallerPane: View {
                     guard !tk.isCancelled, self.token === tk else { return }
                     guard !residues.contains(where: { $0.path == r.path }) else { return }
                     residues.append(r)
-                    selected.insert(r.path)
+                    // 1.6.5：缓存默认不勾。用户抱怨的正是「2 GB 的 Chrome 缓存也算残留」，
+                    // 缓存确实该在卸载时清，但不该替他默认选中。
+                    if !r.isCache { selected.insert(r.path) }
                 }
             }, onProgress: { p, phase in
                 DispatchQueue.main.async {
@@ -446,7 +475,7 @@ struct UninstallerPane: View {
                 if self.token === tk {
                     if !tk.isCancelled {
                         residues = found
-                        selected = Set(found.map { $0.path })
+                        selected = Set(found.filter { !$0.isCache }.map { $0.path })
                     }
                     scanning = false
                 }

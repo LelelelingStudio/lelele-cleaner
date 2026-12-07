@@ -503,7 +503,10 @@ enum L {
         "filter.size": ("大小范围", "Size range"),
         "filter.reset": ("重置", "Reset"),
         "filter.selectAll": ("选中筛选结果", "Select these"),
-        "filter.summary": ("共 %@ 项 · %@", "%@ items · %@"),
+        // 1.6.5：这里原来是 %@，但调用方传的是 Int（items.count），
+        // String(format:) 会把整数当对象指针解引用 —— 一渲染筛选面板就 EXC_BAD_ACCESS 闪退。
+        // 数量一律用 %ld，不要再改回 %@。
+        "filter.summary": ("共 %ld 项 · %@", "%ld items · %@"),
         "filter.risk.all": ("全部", "All"),
         "band.all": ("全部大小", "Any size"),
         "band.custom": ("自定义范围…", "Custom range…"),
@@ -595,10 +598,11 @@ enum L {
         "mon.memory": ("内存", "Memory"),
         "mon.cpu": ("CPU", "CPU"),
         "mon.net": ("网络", "Network"),
-        "mon.wired": ("联动（内核）", "Wired"),
-        "mon.active": ("活跃", "Active"),
+        "mon.wired": ("内核占用（Wired）", "Wired"),
+        "mon.active": ("App 内存", "App memory"),
+        "mon.inactive": ("缓存", "Cached files"),
         "mon.compressed": ("已压缩", "Compressed"),
-        "mon.free": ("空闲", "Free"),
+        "mon.free": ("可用", "Available"),
         "mon.procs": ("占用最高的进程", "Top processes by memory"),
         "mon.ownShare": ("本应用占 %@", "This app uses %@"),
         "mon.cores": ("核", "cores"),

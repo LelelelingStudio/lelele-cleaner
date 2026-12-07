@@ -1,7 +1,13 @@
 {
-  "updated": "1.6.4",
+  "updated": "1.6.5",
   "note": "一条功能一个 id。同一个 id 出现多次时，App 只取版本最高的那一条；最新一条带 removed:true 就不显示（等于这个功能被撤掉了）。App 更新弹窗列的是「当前版本 < 版本 <= 最新版本」之间的功能。",
   "items": [
+    {
+      "id": "v165-crash-mem-residue",
+      "v": "1.6.5",
+      "zh": "1.6.5：修好点「筛选」直接闪退（文案用了 %@ 却传了整数，渲染时按对象指针解引用）、内存面板不准（原来把 macOS 的文件缓存算成已用，常年 95%+，改成活动监视器口径并单列「缓存」）、卸载残留把 Chrome 2 GB 缓存混在一起（现在缓存单独标注、默认不勾选）",
+      "en": "1.6.5 fixes a crash when opening the Filter panel (the format string used %@ with an integer, so it was dereferenced as an object pointer), an inaccurate memory panel (macOS file cache was counted as used, pinning it at 95%+; now follows Activity Monitor and lists cache separately), and uninstall residues lumping in 2 GB of Chrome cache (cache is now labelled and left unchecked by default)"
+    },
     {
       "id": "v164-uninstall-fixes",
       "v": "1.6.4",

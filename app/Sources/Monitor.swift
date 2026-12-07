@@ -32,11 +32,25 @@ enum SysSample {
         }
         let page = Int64(vm_kernel_page_size)
         if kr == KERN_SUCCESS {
-            m.wired = Int64(stats.wire_count) * page
-            m.active = Int64(stats.active_count) * page
-            m.inactive = Int64(stats.inactive_count) * page
-            m.compressed = Int64(stats.compressor_page_count) * page
-            m.free = Int64(stats.free_count) * page
+            // 1.6.5：原来看的是 active_count，但 macOS 的 active 里混了大量「文件缓存」，
+            // 那些页随时可以丢掉，算成「已用」会让占用率常年 95%+，跟活动监视器差得离谱。
+            // 改成活动监视器的口径：
+            //   App 内存 = 匿名页(internal) − 可清除页(purgeable)
+            //   文件缓存 = 外部页(external) + 可清除页
+            //   可用     = 完全空闲 + 预测性(speculative) 缓存
+            let wired = Int64(stats.wire_count) * page
+            let compressed = Int64(stats.compressor_page_count) * page
+            let internalPages = Int64(stats.internal_page_count) * page
+            let purgeable = Int64(stats.purgeable_count) * page
+            let externalPages = Int64(stats.external_page_count) * page
+            let speculative = Int64(stats.speculative_count) * page
+            let freePure = Int64(stats.free_count) * page
+
+            m.wired = wired
+            m.compressed = compressed
+            m.active = max(0, internalPages - purgeable)      // App 内存
+            m.inactive = externalPages + purgeable             // 文件缓存（图上标「缓存」）
+            m.free = freePure + speculative
         }
 
         // swap
@@ -196,6 +210,7 @@ struct MonitorPane: View {
                     VStack(alignment: .leading, spacing: 3) {
                         legend(t("mon.wired"), mem.wired, Theme.risky)
                         legend(t("mon.active"), mem.active, Theme.accent)
+                        legend(t("mon.inactive"), mem.inactive, Theme.safe)
                         legend(t("mon.compressed"), mem.compressed, Theme.care)
                         legend(t("mon.free"), mem.free, Color.primary.opacity(0.25))
                         if mem.swapTotal > 0 {
@@ -262,7 +277,7 @@ struct MonitorPane: View {
         guard !purging else { return }
         purging = true
         purgeMsg = ""
-        let before = mem.free
+        let before = mem.used
         let script = "do shell script \"/usr/sbin/purge\" with administrator privileges"
         Task.detached(priority: .userInitiated) {
             let p = Process()
@@ -272,11 +287,11 @@ struct MonitorPane: View {
             p.standardOutput = FileHandle.nullDevice
             var ok = false
             do { try p.run(); p.waitUntilExit(); ok = p.terminationStatus == 0 } catch { ok = false }
-            let after = SysSample.memory().free
+            let after = SysSample.memory().used
             await MainActor.run {
                 self.purging = false
                 if ok {
-                    let gained = max(0, after - before)
+                    let gained = max(0, before - after)
                     self.purgeMsg = L.lang == "zh"
                         ? String(format: "已释放 %@ 左右", humanSize(gained))
                         : String(format: "Freed about %@", humanSize(gained))
