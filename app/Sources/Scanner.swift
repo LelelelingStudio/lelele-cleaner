@@ -1017,7 +1017,21 @@ enum Scanner {
         return Array(list.sorted { $0.rss > $1.rss }.prefix(limit))
     }
 
+    /// 本进程实际占用：取 task_vm_info.phys_footprint，与活动监视器「内存」列同口径。
+    /// 旧实现用 ps 的 RSS，会把 dyld 共享缓存、SwiftUI/AppKit 的共享只读页全算进来，
+    /// 一个几乎空转的 SwiftUI 应用也能报到 150 MB+，数字看着吓人但并不真占。
     static func ownMemory() -> Int64 {
+        var info = task_vm_info_data_t()
+        var count = mach_msg_type_number_t(MemoryLayout<task_vm_info_data_t>.size / MemoryLayout<integer_t>.size)
+        let kr = withUnsafeMutablePointer(to: &info) { ptr -> kern_return_t in
+            ptr.withMemoryRebound(to: integer_t.self, capacity: Int(count)) { p in
+                task_info(mach_task_self_, task_flavor_t(TASK_VM_INFO), p, &count)
+            }
+        }
+        if kr == KERN_SUCCESS, info.phys_footprint > 0 {
+            return Int64(info.phys_footprint)
+        }
+        // 兜底：真拿不到就退回 RSS，宁可偏高也不要显示 0
         let out = Shell.run("/bin/ps", ["-o", "rss=", "-p", "\(ProcessInfo.processInfo.processIdentifier)"])
         return (Int64(out.trimmingCharacters(in: .whitespacesAndNewlines)) ?? 0) * 1024
     }

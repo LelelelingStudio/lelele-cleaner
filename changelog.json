@@ -1,5 +1,5 @@
 {
-  "updated": "1.6.5",
+  "updated": "1.6.6",
   "note": "一条功能一个 id。同一个 id 出现多次时，App 只取版本最高的那一条；最新一条带 removed:true 就不显示（等于这个功能被撤掉了）。App 更新弹窗列的是「当前版本 < 版本 <= 最新版本」之间的功能。",
   "items": [
     {
@@ -469,6 +469,12 @@
       "v": "1.5.3",
       "zh": "修复窗口尺寸校正逻辑会误改其它窗口、并导致状态栏窗口不断堆积的问题",
       "en": "Fixed window pinning that resized foreign windows and stacked status-bar windows"
+    },
+    {
+      "id": "v166-own-footprint",
+      "v": "1.6.6",
+      "zh": "1.6.6：修「本应用占 X」这个数字虚高。原来读 ps 的 RSS，会把 dyld 共享缓存和 SwiftUI/AppKit 的共享只读页全算进来，空转也报 150 MB+；现在改取 phys_footprint，和活动监视器同一口径。",
+      "en": "1.6.6 fixes the inflated \"this app uses X\" figure. It read RSS from ps, which counts the dyld shared cache and SwiftUI/AppKit shared read-only pages, so an idle app reported 150 MB+. It now reads phys_footprint, the same number Activity Monitor shows."
     }
   ]
 }
